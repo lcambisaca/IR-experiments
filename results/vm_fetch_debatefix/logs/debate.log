@@ -1,0 +1,35 @@
+2026-11-28 08:02:11 START (boot or rerun); cutoff Sun Nov 29 17:00:00 UTC 2026
+exported 60 conversations to results/conversations/agent_probe_qwenuser_targets_151_250.json
+2026-11-28 08:09:14 START Debate targets 151-151
+2026-11-28 08:24:50 DONE targets 151-151 exit=0 in 15 min; exported 1 conversations
+2026-11-28 08:24:50 START Debate targets 152-160
+2026-11-28 10:45:03 DONE targets 152-160 exit=0 in 140 min; exported 10 conversations
+2026-11-28 10:45:03 START Debate targets 161-170
+2026-11-28 13:17:58 DONE targets 161-170 exit=0 in 152 min; exported 20 conversations
+2026-11-28 13:17:59 START Debate targets 171-180
+2026-11-28 15:52:37 DONE targets 171-180 exit=0 in 154 min; exported 30 conversations
+2026-11-28 15:52:37 START Debate targets 181-190
+2026-11-28 18:28:27 DONE targets 181-190 exit=0 in 155 min; exported 40 conversations
+2026-11-28 18:28:27 START Debate targets 191-200
+2026-11-28 18:36:19 RESTARTED launcher: original Debate to 210 (60 targets), then Debate + fix from 151; block 191-200 left running
+2026-11-28 18:36:23 START (boot or rerun); cutoff Sun Nov 29 17:00:00 UTC 2026
+2026-11-28 19:55:48 STOPPED original Debate by request (block 191-200 interrupted); starting Debate + fix
+2026-11-28 19:55:49 START (boot or rerun); cutoff Sun Nov 29 17:00:00 UTC 2026
+2026-11-28 19:55:50 START Debate (fix) targets 151-160
+2026-11-28 22:35:17 DONE (fix) targets 151-160 exit=0 in 159 min; exported 10 conversations
+2026-11-28 22:35:17 START Debate (fix) targets 161-170
+2026-11-29 01:14:06 DONE (fix) targets 161-170 exit=0 in 158 min; exported 20 conversations
+2026-11-29 01:14:06 START Debate (fix) targets 171-180
+2026-11-29 03:49:17 DONE (fix) targets 171-180 exit=0 in 155 min; exported 30 conversations
+2026-11-29 03:49:17 START Debate (fix) targets 181-190
+2026-11-29 06:23:37 DONE (fix) targets 181-190 exit=0 in 154 min; exported 40 conversations
+2026-11-29 06:23:37 START Debate (fix) targets 191-200
+2026-11-29 09:01:15 DONE (fix) targets 191-200 exit=0 in 157 min; exported 50 conversations
+2026-11-29 09:01:15 START Debate (fix) targets 201-210
+2026-11-29 11:37:35 DONE (fix) targets 201-210 exit=0 in 156 min; exported 60 conversations
+2026-11-29 11:37:35 START Debate (fix) targets 211-220
+2026-11-29 14:24:24 DONE (fix) targets 211-220 exit=0 in 166 min; exported 70 conversations
+2026-11-29 14:24:24 START Debate (fix) targets 221-230
+2026-11-29 17:01:49 DONE (fix) targets 221-230 exit=0 in 157 min; exported 80 conversations
+2026-11-29 17:01:49 CUTOFF reached: no new block from target 231 --fix
+2026-11-29 17:01:49 ALL DONE; powering off in 30 min

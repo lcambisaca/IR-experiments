@@ -1,0 +1,132 @@
+% Bilal's two subsections, in order. Paste in Section 3, replacing the current
+% "Answer-Entropy Question Selection" and "Query Construction from the Dialog" blocks.
+% Preamble needs: booktabs, amsmath, graphicx.
+
+\subsection{Answer-Entropy Question Selection}
+\label{sec:entropy-agent}
+
+PlugIR picks the question that least changes the score distribution
+(Section~2.1); it never checks whether the answer would actually separate
+the candidates. Our agent simulates the answer before asking. It keeps
+PlugIR's candidate questions $\mathcal{Q}_t$ and changes only which one is
+asked. A vision-language model (Qwen2.5-VL-3B), which never sees the
+target, answers each question $q$ on every image in the current top~20.
+Let $p_q(a)$ be the fraction of the 20 images that gave answer $a$. The
+spread of these answers is their entropy,
+\begin{equation}
+  H(p_q) = -\sum_{a} p_q(a)\,\log_2 p_q(a),
+\end{equation}
+and the agent asks the question with the largest spread,
+$q_t^{*} = \arg\max_{q \in \mathcal{Q}_t} H(p_q)$.
+
+The intuition is a game of twenty questions. For ``What colour is the
+toilet?'', if 18 images answer ``white'' and 2 ``red'', then
+$H = 0.47$ bits: almost every candidate gives the same answer, so the
+user's reply rules out few of them. For ``What colour is the bag?'', if
+the answers split evenly over ``black'', ``white'', ``silver'' and
+``brown'', then $H = 2$ bits: whichever answer the user gives rules out
+about three quarters of the candidates. Opinion questions are skipped,
+and if every question receives the same answer on all 20 images
+($H = 0$), the agent falls back to PlugIR's choice.
+
+\paragraph{Results.}
+\label{sec:results-entropy}
+We use Qwen3-4B-Instruct-2507 as questioner and rewriter, BLIP-2 as the
+simulated user, and ten rounds per dialog, and compare against PlugIR run
+live with the same models on 119 targets. We fixed the decision rule in
+advance: the agent wins if its Recall@10 interval at round~10 lies above
+zero and Hits@10 is not clearly lower. It does not: Recall@10 is 59.7\%
+vs.\ 62.2\% ($-2.5$, [$-10.1$, $+5.0$]), Recall@1 34.5\% vs.\ 28.6\%
+($+5.9$, [$-0.8$, $+13.4$]) and Hits@10 78.2\% vs.\ 80.7\%. On the
+first 30 targets the agent led by $+6.7$ points, but on the next 89 it
+trailed by $-5.6$; fixing the target count in advance kept us from
+reporting that early lead.
+
+The agent behaves as designed: it fell back to PlugIR in only 8 of
+1{,}190 rounds, and its chosen questions averaged 2.6 bits, about as
+spread as six equally common answers. It still does not help, for three
+reasons. First, splitting the agent's top 20 does not by itself move the
+target up: the real answer comes from BLIP-2 looking at the target and
+then passes through the LLM rewrite, and both steps lose detail. Second,
+there is little to choose from: after filtering, each round offers only
+$\sim$2.4 distinct factual questions. Third, both questioners suffer the
+same rewrite drift, described next. The agent also takes about
+$1.5\times$ longer per target (57{,}460 vision-model calls).
+
+\subsection{Query Construction from the Dialog}
+\label{sec:query-construction}
+
+PlugIR~\cite{plugir2024} replaces the query $E_t(T)$ with $E_t(T'_t)$,
+where $T'_t$ is an LLM rewrite of the caption $T_0$ and all Q\&A rounds
+up to round $t$. In our live reproduction with Qwen3-4B, this rewrite
+drifts: it drops confirmed details and invents new ones, so Recall@10
+\emph{decreases} from 73.5\% (caption alone) to 64.4\% after ten rounds.
+Changing only the questioner did not fix this
+(Section~\ref{sec:entropy-agent}). We therefore keep the dialog unchanged
+and modify how it is turned into a query.
+
+\paragraph{Caption mix} anchors the query to the user's caption:
+$\mathbf{u}_t^{\text{mix}} = \mathrm{norm}\big(0.7\,E_t(T'_t) + 0.3\,E_t(T_0)\big)$,
+with the weight fixed in advance on separate data.
+
+\paragraph{Fact fusion} removes the rewrite entirely. After each round,
+the same LLM turns $(q_t, a_t)$ into one short positive visual phrase
+$\phi_t$ (e.g., ``red skis''), or none if the answer is uninformative;
+negated phrases are dropped, since the encoder treats ``no red car'' as a
+red car. With facts $\phi_1,\dots,\phi_k$,
+\begin{equation}
+  \mathbf{u}_t^{\text{facts}} = \mathrm{norm}\Big(\tfrac{1}{k+1}\Big[E_t(T_0)
+  + \textstyle\sum_{i=1}^{k} E_t(T_0 \oplus \phi_i)\Big]\Big),
+\end{equation}
+where $T_0 \oplus \phi_i$ is the text ``$T_0$, $\phi_i$''. The system thus
+issues several short caption-anchored queries and fuses them, so a single
+wrong detail cannot pull the whole query away from the target. We
+evaluate it \emph{post hoc} on saved live PlugIR dialogs (same Q\&A, only
+the query changes) and \emph{end to end}, where
+$\mathbf{u}_t^{\text{facts}}$ also drives PlugIR's candidate images and
+question selection.
+
+\paragraph{Results.}
+\label{sec:results-query}
+The models are as above, and the baseline is again live PlugIR. We use the
+119 targets as a primary block and 100 further targets as a held-out
+block, with each primary test fixed in advance.
+
+\begin{table}[h]
+\centering
+\caption{Recall@10 (\%) at round 10. $\Delta$: fact fusion minus caption mix [95\% CI].}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Targets ($N$) & PlugIR & Mix & Facts & $\Delta$ [95\% CI] \\
+\midrule
+Primary (119)    & 62.2 & 68.1 & \textbf{73.9} & $+5.9$ [$+1.7$, $+10.9$] \\
+Held out (100)   & 67.0 & 76.0 & \textbf{81.0} & $+5.0$ [$-1.0$, $+11.0$] \\
+Pooled (219)     & 64.4 & 71.7 & \textbf{77.2} & $+5.5$ [$+1.8$, $+9.1$] \\
+End-to-end (100) & 67.0 & 76.0 & \textbf{79.0} & $+3.0$ [$-3.0$, $+10.0$] \\
+\bottomrule
+\end{tabular}}
+\label{tab:facts}
+\end{table}
+
+Fact fusion clearly improves over PlugIR: $+12.8$ points pooled
+($[+7.8, +17.8]$) and $+12.0$ end to end ($[+4.0, +20.0]$), and it is the
+only query under which the dialog improves on the caption alone
+(73.5\% $\rightarrow$ 77.2\%). Against the caption mix it is ahead on every
+block and significant on the primary and pooled sets, but not on the
+held-out block alone, so we consider this gain consistent but not yet
+confirmed and will extend the evaluation to $\sim$400 targets. Fact fusion
+also lowers Hits@10 (84.0\% $\rightarrow$ 79.0\% vs.\ the mix): it keeps
+found targets near the top rather than finding more. Finally, end-to-end
+and post-hoc results are on par, and the questions themselves do not
+improve ($\sim$23\% repeated questions, $\sim$30\% answers echoing the
+caption in both), so the gain comes from the query rather than from better
+questions.
+
+% ---- Contributions line (Section 5), replace yours with:
+% \textbf{Bilal Munawar:} the live interactive loop with local models, the
+% answer-entropy questioner (Sections~\ref{sec:entropy-agent} and~\ref{sec:results-entropy}),
+% the paraphrase experiment, and query construction from the dialog (caption mix and
+% fact fusion; Sections~\ref{sec:query-construction} and~\ref{sec:results-query}).

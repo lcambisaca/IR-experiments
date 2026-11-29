@@ -1,0 +1,487 @@
+{
+ "name": "qwen_user",
+ "targets": 100,
+ "A_judge_stats": {
+  "by_round": [
+   {
+    "round": 0,
+    "target_in_top50": 91,
+    "target_accepted_%": 90.1,
+    "wrong_accepted_%": 32.8,
+    "accepted_per_round": 16.9
+   },
+   {
+    "round": 1,
+    "target_in_top50": 93,
+    "target_accepted_%": 69.9,
+    "wrong_accepted_%": 25.2,
+    "accepted_per_round": 13.0
+   },
+   {
+    "round": 2,
+    "target_in_top50": 93,
+    "target_accepted_%": 74.2,
+    "wrong_accepted_%": 24.1,
+    "accepted_per_round": 12.5
+   },
+   {
+    "round": 3,
+    "target_in_top50": 96,
+    "target_accepted_%": 82.3,
+    "wrong_accepted_%": 28.0,
+    "accepted_per_round": 14.5
+   },
+   {
+    "round": 4,
+    "target_in_top50": 93,
+    "target_accepted_%": 88.2,
+    "wrong_accepted_%": 29.0,
+    "accepted_per_round": 15.1
+   },
+   {
+    "round": 5,
+    "target_in_top50": 94,
+    "target_accepted_%": 86.2,
+    "wrong_accepted_%": 28.5,
+    "accepted_per_round": 14.8
+   },
+   {
+    "round": 6,
+    "target_in_top50": 95,
+    "target_accepted_%": 85.3,
+    "wrong_accepted_%": 28.5,
+    "accepted_per_round": 14.8
+   },
+   {
+    "round": 7,
+    "target_in_top50": 95,
+    "target_accepted_%": 90.5,
+    "wrong_accepted_%": 30.2,
+    "accepted_per_round": 15.7
+   },
+   {
+    "round": 8,
+    "target_in_top50": 97,
+    "target_accepted_%": 83.5,
+    "wrong_accepted_%": 27.9,
+    "accepted_per_round": 14.5
+   },
+   {
+    "round": 9,
+    "target_in_top50": 93,
+    "target_accepted_%": 88.2,
+    "wrong_accepted_%": 29.9,
+    "accepted_per_round": 15.5
+   },
+   {
+    "round": 10,
+    "target_in_top50": 94,
+    "target_accepted_%": 88.3,
+    "wrong_accepted_%": 31.0,
+    "accepted_per_round": 16.0
+   }
+  ],
+  "by_bucket": [
+   {
+    "blip_rank": "1",
+    "target_cases": 592,
+    "target_accepted_%": 87.2,
+    "wrong_accepted_%": 58.5
+   },
+   {
+    "blip_rank": "2-5",
+    "target_cases": 244,
+    "target_accepted_%": 84.0,
+    "wrong_accepted_%": 44.5
+   },
+   {
+    "blip_rank": "6-10",
+    "target_cases": 77,
+    "target_accepted_%": 84.4,
+    "wrong_accepted_%": 37.2
+   },
+   {
+    "blip_rank": "11-20",
+    "target_cases": 48,
+    "target_accepted_%": 60.4,
+    "wrong_accepted_%": 31.2
+   },
+   {
+    "blip_rank": "21-50",
+    "target_cases": 73,
+    "target_accepted_%": 76.7,
+    "wrong_accepted_%": 23.9
+   }
+  ],
+  "target_moves_(target,round)_pairs": {
+   "rescued_into_top10": 32,
+   "pushed_out_of_top10": 16,
+   "moved_up": 188,
+   "moved_down": 82,
+   "same": 716
+  },
+  "missed_target_p_reject_quantiles": [
+   0.435,
+   0.518,
+   0.677
+  ]
+ },
+ "B_depth": {
+  "0": {
+   "hits10": [
+    76.0,
+    80.0,
+    86.0,
+    87.0,
+    89.0,
+    90.0,
+    92.0,
+    92.0,
+    92.0,
+    92.0,
+    93.0
+   ],
+   "hits1": [
+    43.0,
+    53.0,
+    63.0,
+    67.0,
+    68.0,
+    71.0,
+    74.0,
+    77.0,
+    78.0,
+    79.0,
+    81.0
+   ]
+  },
+  "10": {
+   "hits10": [
+    76.0,
+    80.0,
+    86.0,
+    87.0,
+    89.0,
+    90.0,
+    92.0,
+    92.0,
+    92.0,
+    92.0,
+    93.0
+   ],
+   "hits1": [
+    46.0,
+    58.0,
+    64.0,
+    70.0,
+    72.0,
+    73.0,
+    76.0,
+    79.0,
+    81.0,
+    81.0,
+    82.0
+   ]
+  },
+  "20": {
+   "hits10": [
+    80.0,
+    84.0,
+    90.0,
+    92.0,
+    93.0,
+    93.0,
+    94.0,
+    95.0,
+    95.0,
+    95.0,
+    95.0
+   ],
+   "hits1": [
+    47.0,
+    59.0,
+    64.0,
+    71.0,
+    73.0,
+    74.0,
+    77.0,
+    80.0,
+    82.0,
+    82.0,
+    82.0
+   ]
+  },
+  "30": {
+   "hits10": [
+    81.0,
+    86.0,
+    91.0,
+    93.0,
+    93.0,
+    93.0,
+    94.0,
+    95.0,
+    95.0,
+    95.0,
+    95.0
+   ],
+   "hits1": [
+    47.0,
+    59.0,
+    64.0,
+    71.0,
+    73.0,
+    74.0,
+    77.0,
+    80.0,
+    82.0,
+    82.0,
+    82.0
+   ]
+  },
+  "40": {
+   "hits10": [
+    81.0,
+    86.0,
+    91.0,
+    94.0,
+    94.0,
+    95.0,
+    96.0,
+    96.0,
+    96.0,
+    96.0,
+    96.0
+   ],
+   "hits1": [
+    47.0,
+    58.0,
+    64.0,
+    71.0,
+    73.0,
+    74.0,
+    77.0,
+    80.0,
+    82.0,
+    82.0,
+    82.0
+   ]
+  },
+  "50": {
+   "hits10": [
+    82.0,
+    86.0,
+    91.0,
+    94.0,
+    94.0,
+    95.0,
+    96.0,
+    96.0,
+    96.0,
+    96.0,
+    96.0
+   ],
+   "hits1": [
+    47.0,
+    58.0,
+    64.0,
+    71.0,
+    73.0,
+    74.0,
+    77.0,
+    80.0,
+    82.0,
+    82.0,
+    82.0
+   ]
+  }
+ },
+ "C_deeper_rerank_upper_bound": {
+  "not_in_top10_(target,round)_by_rank": {
+   "11-50": 121,
+   "51-200": 52,
+   "201-1000": 14,
+   ">1000": 0
+  },
+  "never_found_targets": 7,
+  "never_found_but_in_top50_some_round": 7,
+  "never_found_but_in_top200_some_round": 7
+ },
+ "D_negative_feedback": {
+  "rank_mismatches_vs_saved": 0,
+  "tune_targets": 50,
+  "test_targets": 50,
+  "baseline_tune_mean_hits10_rounds1_10": 84.6,
+  "grid": [
+   {
+    "alpha": 0.05,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 84.4
+   },
+   {
+    "alpha": 0.05,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 84.4
+   },
+   {
+    "alpha": 0.05,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 84.6
+   },
+   {
+    "alpha": 0.1,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 84.0
+   },
+   {
+    "alpha": 0.1,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 85.0
+   },
+   {
+    "alpha": 0.1,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 84.6
+   },
+   {
+    "alpha": 0.2,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 85.2
+   },
+   {
+    "alpha": 0.2,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 85.0
+   },
+   {
+    "alpha": 0.2,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 85.8
+   },
+   {
+    "alpha": 0.3,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 84.8
+   },
+   {
+    "alpha": 0.3,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 84.8
+   },
+   {
+    "alpha": 0.3,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 86.0
+   },
+   {
+    "alpha": 0.5,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 77.8
+   },
+   {
+    "alpha": 0.5,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 80.0
+   },
+   {
+    "alpha": 0.5,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 83.6
+   }
+  ],
+  "chosen": {
+   "alpha": 0.3,
+   "threshold": 0.95,
+   "tune_mean_hits10_rounds1_10": 86.0
+  },
+  "test": {
+   "plugir": {
+    "hits10": [
+     82.0,
+     88.0,
+     92.0,
+     92.0,
+     94.0,
+     94.0,
+     96.0,
+     96.0,
+     96.0,
+     96.0,
+     96.0
+    ],
+    "hits1": [
+     44.0,
+     56.0,
+     68.0,
+     70.0,
+     72.0,
+     78.0,
+     82.0,
+     84.0,
+     84.0,
+     86.0,
+     86.0
+    ]
+   },
+   "negative_feedback": {
+    "hits10": [
+     82.0,
+     88.0,
+     92.0,
+     92.0,
+     94.0,
+     94.0,
+     96.0,
+     96.0,
+     96.0,
+     96.0,
+     96.0
+    ],
+    "hits1": [
+     44.0,
+     56.0,
+     64.0,
+     66.0,
+     68.0,
+     76.0,
+     80.0,
+     82.0,
+     82.0,
+     84.0,
+     84.0
+    ]
+   },
+   "negative_feedback_incl_current_round": {
+    "hits10": [
+     78.0,
+     84.0,
+     88.0,
+     92.0,
+     94.0,
+     94.0,
+     96.0,
+     96.0,
+     96.0,
+     96.0,
+     96.0
+    ],
+    "hits1": [
+     42.0,
+     50.0,
+     62.0,
+     64.0,
+     66.0,
+     76.0,
+     78.0,
+     80.0,
+     80.0,
+     82.0,
+     82.0
+    ]
+   }
+  },
+  "test_round10_hits10_only_nf": 0,
+  "test_round10_hits10_only_plugir": 0,
+  "target_rejected_and_subtracted_(target,round)": 0
+ }
+}

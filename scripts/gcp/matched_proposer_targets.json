@@ -1,0 +1,842 @@
+[
+  {
+    "index": 0,
+    "target": "unlabeled2017/000000041485.jpg",
+    "caption": "a bathroom sink with a mirror and lights",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 104,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 1,
+    "target": "unlabeled2017/000000005246.jpg",
+    "caption": "a pad of paper with a pen is on a desk between 2 computers",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 7,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 2,
+    "target": "unlabeled2017/000000049494.jpg",
+    "caption": "a dog jumping in the air to catch a frisbee",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 37,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 3,
+    "target": "unlabeled2017/000000023817.jpg",
+    "caption": "a group of skiers waiting for the lift",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 3,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 4,
+    "target": "unlabeled2017/000000052071.jpg",
+    "caption": "a street sign in front of a brick building",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 48,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 5,
+    "target": "unlabeled2017/000000027366.jpg",
+    "caption": "2 zebras jump towards each other in a field",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 2,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 6,
+    "target": "unlabeled2017/000000052542.jpg",
+    "caption": "a bench sits next to a stone path and some plants",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 11,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 7,
+    "target": "unlabeled2017/000000029060.jpg",
+    "caption": "a group of skiers racing up a mountain",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 8,
+    "target": "unlabeled2017/000000065853.jpg",
+    "caption": "this is a clean living room with a fireplace in the middle",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 21,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 9,
+    "target": "unlabeled2017/000000044219.jpg",
+    "caption": "a enclosed cheese aisle in a grocery store",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 10,
+    "target": "unlabeled2017/000000072803.jpg",
+    "caption": "the people are swimming in the middle of the ocean",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 15,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 11,
+    "target": "unlabeled2017/000000059107.jpg",
+    "caption": "a decrepit bathroom painted green shows a broken toilet and a black bag dangling from a towel rack",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 12,
+    "target": "unlabeled2017/000000083797.jpg",
+    "caption": "4 people sledding downhill, on snow, in a crouched position",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 36,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 13,
+    "target": "unlabeled2017/000000059310.jpg",
+    "caption": "a person is pulling a cart overflowing with bottles of juice",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 14,
+    "target": "unlabeled2017/000000095009.jpg",
+    "caption": "a man swinging his racket at the ball on the tennis court",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 207,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 15,
+    "target": "unlabeled2017/000000061167.jpg",
+    "caption": "a man in a red shirt and black pants on a street crossing is holding a stop sign while another man, in jeans, is behind him on a red and black bike",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 2,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 16,
+    "target": "unlabeled2017/000000141126.jpg",
+    "caption": "a man hitting a tennis ball with a racket",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 293,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 17,
+    "target": "unlabeled2017/000000062551.jpg",
+    "caption": "a very nice light blue adult bike with red and black wheels parked in an open spaced living room by big bay windows",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 18,
+    "target": "unlabeled2017/000000143795.jpg",
+    "caption": "a buffet table filled with a variety of food and drink",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 29,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 19,
+    "target": "unlabeled2017/000000065949.jpg",
+    "caption": "a flower in front of a statue of a man with weapons on a horse",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 20,
+    "target": "unlabeled2017/000000164494.jpg",
+    "caption": "a orange train engine on the track with trees and shrubs next to it",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 18,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 21,
+    "target": "unlabeled2017/000000084153.jpg",
+    "caption": "2 slices of pizza on a white plate",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 6,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 22,
+    "target": "unlabeled2017/000000175345.jpg",
+    "caption": "a short train makes its way down a track",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 160,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 23,
+    "target": "unlabeled2017/000000088393.jpg",
+    "caption": "a single piece of carry on luggage alone in a room",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 24,
+    "target": "unlabeled2017/000000175667.jpg",
+    "caption": "the intersection had a red light and wet streets",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 18,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 25,
+    "target": "unlabeled2017/000000093950.jpg",
+    "caption": "2 girls playing soccer on a grass pitch",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 26,
+    "target": "unlabeled2017/000000175827.jpg",
+    "caption": "a baseball player swings at a baseball with another player and umpire behind him",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 11,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 27,
+    "target": "unlabeled2017/000000096433.jpg",
+    "caption": "a living room is filled with a lot of christmas decorations and a tree",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 28,
+    "target": "unlabeled2017/000000212259.jpg",
+    "caption": "a surfer holding on to his surfboard as he rides a wave",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 214,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 29,
+    "target": "unlabeled2017/000000097915.jpg",
+    "caption": "a woman sitting at a table with a glass of wine while she is looking at her cellphone",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 30,
+    "target": "unlabeled2017/000000249833.jpg",
+    "caption": "people are standing in front of a rustic building as a truck drive by",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 43,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 31,
+    "target": "unlabeled2017/000000098602.jpg",
+    "caption": "vegetables sit in bowls on a counter next to an orange",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 32,
+    "target": "unlabeled2017/000000264064.jpg",
+    "caption": "a boy doing tricks on a skateboard at a park",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 207,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 33,
+    "target": "unlabeled2017/000000101728.jpg",
+    "caption": "a small dog sits in the grass near a frisbee",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 8,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 34,
+    "target": "unlabeled2017/000000273024.jpg",
+    "caption": "the giraffe is looking directly at the camera",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 14,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 35,
+    "target": "unlabeled2017/000000104874.jpg",
+    "caption": "an older gentleman in a suit and tie is looking to his side and grinning",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 8,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 36,
+    "target": "unlabeled2017/000000295705.jpg",
+    "caption": "a man is sitting on a red motorcycle inside a shop",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 20,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 37,
+    "target": "unlabeled2017/000000107996.jpg",
+    "caption": "a pair of footlong chili dogs and some curly fries next to them",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 38,
+    "target": "unlabeled2017/000000304354.jpg",
+    "caption": "a cat lying down in a bathroom sink",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 18,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 39,
+    "target": "unlabeled2017/000000111080.jpg",
+    "caption": "the door of an orange, white, and black train car is open, with steps leading up to it",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 2,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 40,
+    "target": "unlabeled2017/000000306813.jpg",
+    "caption": "the scene has 2 men playing doubles tennis",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 27,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 41,
+    "target": "unlabeled2017/000000111491.jpg",
+    "caption": "a old black and white photo of cows in a pasture",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 42,
+    "target": "unlabeled2017/000000347381.jpg",
+    "caption": "a spread of food featuring rolls, cakes, and ham",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 43,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 43,
+    "target": "unlabeled2017/000000129947.jpg",
+    "caption": "a large tree sits next to a road and railroad tracks",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 44,
+    "target": "unlabeled2017/000000369347.jpg",
+    "caption": "a pitcher pitching a ball in a game of baseball",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 68,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 45,
+    "target": "unlabeled2017/000000146227.jpg",
+    "caption": "a sandwich with chopped vegetables is waiting on a white plate to eat",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 3,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 46,
+    "target": "unlabeled2017/000000379824.jpg",
+    "caption": "3 urinals with dividers next to them in a public restroom",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 14,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 47,
+    "target": "unlabeled2017/000000146821.jpg",
+    "caption": "chickens sitting on the back and seat of a bench",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 48,
+    "target": "unlabeled2017/000000390038.jpg",
+    "caption": "a man slides down a snowy slope on a snowboard",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 66,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 49,
+    "target": "unlabeled2017/000000147455.jpg",
+    "caption": "an elephant eats large amounts of foliage as another elephant stands nearby",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 3,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 50,
+    "target": "unlabeled2017/000000410397.jpg",
+    "caption": "a computer displays a group on a work desk set up with all apple appliances",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 38,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 51,
+    "target": "unlabeled2017/000000150108.jpg",
+    "caption": "a multicolored train with at least 4 cars is on a track, situated in a wooded landscape",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 52,
+    "target": "unlabeled2017/000000416756.jpg",
+    "caption": "a bird sitting on a branch of a tree",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 14,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 53,
+    "target": "unlabeled2017/000000150438.jpg",
+    "caption": "2 glasses of wine with 2 candles and a pizza on a table",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 54,
+    "target": "unlabeled2017/000000426533.jpg",
+    "caption": "a surfer catches a wave on a white surfboard",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 343,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 55,
+    "target": "unlabeled2017/000000162655.jpg",
+    "caption": "a blue refrigerator in the corner of a room",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 1,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 56,
+    "target": "unlabeled2017/000000440253.jpg",
+    "caption": "5 people skiing in a snowy area surrounded by trees",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 14,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 57,
+    "target": "unlabeled2017/000000165033.jpg",
+    "caption": "the large brown cow is standing by the building eating grass",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 2,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 58,
+    "target": "unlabeled2017/000000467669.jpg",
+    "caption": "a man performing skateboarding tricks at a park",
+    "stratum": "initially_hard",
+    "historical_initial_rank": 286,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  },
+  {
+    "index": 59,
+    "target": "unlabeled2017/000000174225.jpg",
+    "caption": "an empty but clean public restroom with a toilet and automatic hand dryer",
+    "stratum": "initially_easy",
+    "historical_initial_rank": 2,
+    "development_data": true,
+    "selection_rule": "sorted first 30 per historical initial-rank stratum among 119 common targets; interleaved hard/easy, hard first",
+    "source_sha256": {
+      "results/agent_v2_vlm_probe/per_target_ranks.csv": "1716547e19e3ee0575cb4a075e7743195037a6a45a9197fe137016a9b84badc6",
+      "assets/protocol/baseline_matched.json": "6db15734e21df441c932b84cf538ba660350e82dcb18e5d3ab8d0f99691cd210",
+      "results/live_experiments/conversations/plugir_qwen_targets_31_150.json": "9afe1cffe1e12a8c48313c4dd4ccdd500f3a4112c71c30122ed949de94f0c397"
+    }
+  }
+]

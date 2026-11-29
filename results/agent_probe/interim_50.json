@@ -1,0 +1,220 @@
+{
+ "n": 50,
+ "targets": [
+  "unlabeled2017/000000057413.jpg",
+  "unlabeled2017/000000073708.jpg",
+  "unlabeled2017/000000095221.jpg",
+  "unlabeled2017/000000097524.jpg",
+  "unlabeled2017/000000101666.jpg",
+  "unlabeled2017/000000108252.jpg",
+  "unlabeled2017/000000112526.jpg",
+  "unlabeled2017/000000120870.jpg",
+  "unlabeled2017/000000135880.jpg",
+  "unlabeled2017/000000156344.jpg",
+  "unlabeled2017/000000163834.jpg",
+  "unlabeled2017/000000192134.jpg",
+  "unlabeled2017/000000195576.jpg",
+  "unlabeled2017/000000219444.jpg",
+  "unlabeled2017/000000260777.jpg",
+  "unlabeled2017/000000265947.jpg",
+  "unlabeled2017/000000268116.jpg",
+  "unlabeled2017/000000284151.jpg",
+  "unlabeled2017/000000295004.jpg",
+  "unlabeled2017/000000330397.jpg",
+  "unlabeled2017/000000335252.jpg",
+  "unlabeled2017/000000349449.jpg",
+  "unlabeled2017/000000364869.jpg",
+  "unlabeled2017/000000365058.jpg",
+  "unlabeled2017/000000369360.jpg",
+  "unlabeled2017/000000382166.jpg",
+  "unlabeled2017/000000390715.jpg",
+  "unlabeled2017/000000394073.jpg",
+  "unlabeled2017/000000398210.jpg",
+  "unlabeled2017/000000405009.jpg",
+  "unlabeled2017/000000413484.jpg",
+  "unlabeled2017/000000417136.jpg",
+  "unlabeled2017/000000429596.jpg",
+  "unlabeled2017/000000434902.jpg",
+  "unlabeled2017/000000440591.jpg",
+  "unlabeled2017/000000459587.jpg",
+  "unlabeled2017/000000469746.jpg",
+  "unlabeled2017/000000485718.jpg",
+  "unlabeled2017/000000486531.jpg",
+  "unlabeled2017/000000489061.jpg",
+  "unlabeled2017/000000495362.jpg",
+  "unlabeled2017/000000496330.jpg",
+  "unlabeled2017/000000517330.jpg",
+  "unlabeled2017/000000521010.jpg",
+  "unlabeled2017/000000531736.jpg",
+  "unlabeled2017/000000538790.jpg",
+  "unlabeled2017/000000549022.jpg",
+  "unlabeled2017/000000575557.jpg",
+  "unlabeled2017/000000580098.jpg",
+  "unlabeled2017/000000580183.jpg"
+ ],
+ "round0_mismatch": [],
+ "hits@10": {
+  "probe": [
+   78.0,
+   84.0,
+   86.0,
+   86.0,
+   90.0,
+   90.0,
+   92.0,
+   92.0,
+   92.0,
+   92.0,
+   92.0
+  ],
+  "plugir": [
+   78.0,
+   80.0,
+   84.0,
+   86.0,
+   88.0,
+   90.0,
+   92.0,
+   92.0,
+   92.0,
+   92.0,
+   94.0
+  ]
+ },
+ "hits@1": {
+  "probe": [
+   32.0,
+   52.0,
+   60.0,
+   62.0,
+   66.0,
+   66.0,
+   70.0,
+   70.0,
+   70.0,
+   70.0,
+   70.0
+  ],
+  "plugir": [
+   32.0,
+   48.0,
+   60.0,
+   64.0,
+   66.0,
+   68.0,
+   70.0,
+   70.0,
+   72.0,
+   74.0,
+   78.0
+  ]
+ },
+ "recall@10": {
+  "probe": [
+   78.0,
+   80.0,
+   76.0,
+   80.0,
+   82.0,
+   78.0,
+   82.0,
+   78.0,
+   80.0,
+   82.0,
+   84.0
+  ],
+  "plugir": [
+   78.0,
+   74.0,
+   76.0,
+   84.0,
+   80.0,
+   86.0,
+   82.0,
+   82.0,
+   84.0,
+   86.0,
+   86.0
+  ]
+ },
+ "paired_hits@10": {
+  "R1": {
+   "diff": 4.0,
+   "ci95": [
+    0.0,
+    10.0
+   ],
+   "gained": 2,
+   "lost": 0
+  },
+  "R2": {
+   "diff": 2.0,
+   "ci95": [
+    0.0,
+    6.0
+   ],
+   "gained": 1,
+   "lost": 0
+  },
+  "R3": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "gained": 0,
+   "lost": 0
+  },
+  "R5": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "gained": 0,
+   "lost": 0
+  },
+  "R10": {
+   "diff": -2.0,
+   "ci95": [
+    -6.0,
+    0.0
+   ],
+   "gained": 0,
+   "lost": 1
+  }
+ },
+ "paired_hits@1": {
+  "R3": {
+   "diff": -2.0,
+   "ci95": [
+    -8.0,
+    4.0
+   ],
+   "gained": 1,
+   "lost": 2
+  },
+  "R10": {
+   "diff": -8.0,
+   "ci95": [
+    -22.0,
+    6.0
+   ],
+   "gained": 5,
+   "lost": 9
+  }
+ },
+ "mean_first_hit_round": {
+  "probe": 1.26,
+  "plugir": 1.32
+ },
+ "mean_BRI": {
+  "probe": 0.9912988548656121,
+  "plugir": 1.0030774393289403
+ },
+ "repeated_question_rate": {
+  "probe": 0.15,
+  "plugir": 0.126
+ },
+ "probe_fallback_rate": 0.012
+}

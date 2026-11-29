@@ -1,0 +1,72 @@
+% Query construction (caption mix + fact fusion). Preamble needs: \usepackage{booktabs}, \usepackage{amsmath}, \usepackage{graphicx}
+% Rename \cite{plugir} to your .bib key if different.
+
+% ===================== Section 3: Methodology =====================
+\subsection{Query Construction from the Dialog}
+\label{sec:query-construction}
+
+PlugIR~\cite{plugir} replaces the query $E_t(T)$ with $E_t(T'_t)$, where $T'_t$ is an LLM
+rewrite of the caption $T_0$ and all Q\&A rounds up to round $t$. In our live reproduction
+with Qwen3-4B, this rewrite drifts: it drops confirmed details and invents new ones, so
+Recall@10 \emph{decreases} from 73.5\% (caption alone) to 64.4\% after ten rounds.
+Changing only the questioner did not fix this; our question-selection agents, and even
+random selection, performed on par with PlugIR. We therefore keep the dialog unchanged
+and modify how it is turned into a query.
+
+\paragraph{Caption mix} anchors the query to the user's caption:
+$\mathbf{u}_t^{\text{mix}} = \mathrm{norm}\big(0.7\,E_t(T'_t) + 0.3\,E_t(T_0)\big)$,
+with the weight fixed in advance on separate data.
+
+\paragraph{Fact fusion} removes the rewrite entirely. After each round, the same LLM turns
+$(q_t, a_t)$ into one short positive visual phrase $\phi_t$ (e.g., ``red skis''), or none
+if the answer is uninformative; negated phrases are dropped, since the encoder treats
+``no red car'' as a red car. With facts $\phi_1,\dots,\phi_k$,
+\begin{equation}
+  \mathbf{u}_t^{\text{facts}} = \mathrm{norm}\Big(\tfrac{1}{k+1}\Big[E_t(T_0)
+  + \textstyle\sum_{i=1}^{k} E_t(T_0 \oplus \phi_i)\Big]\Big),
+\end{equation}
+where $T_0 \oplus \phi_i$ is the text ``$T_0$, $\phi_i$''. The system thus issues several
+short caption-anchored queries and fuses them, so a single wrong detail cannot pull the
+whole query away from the target. We evaluate it \emph{post hoc} on saved live PlugIR
+dialogs (same Q\&A, only the query changes) and \emph{end to end}, where
+$\mathbf{u}_t^{\text{facts}}$ also drives PlugIR's candidate images and question selection.
+
+% ===================== Section 4: Preliminary Results =====================
+\subsection{Preliminary Results: Query Construction}
+\label{sec:results-query}
+
+All methods use Qwen3-4B-Instruct-2507 (questioner, rewriter, fact extractor), BLIP2 as
+the simulated user, and BLIP over the 50K-image corpus, with ten rounds per dialog.
+The baseline is PlugIR run live with the same LLM. We use a primary block of 119 targets
+and a held-out block of 100 targets, fix each primary test in advance, and report paired
+bootstrap 95\% confidence intervals.
+
+\begin{table}[h]
+\centering
+\caption{Recall@10 (\%) at round 10. $\Delta$: fact fusion minus caption mix [95\% CI].}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Targets ($N$) & PlugIR & Mix & Facts & $\Delta$ [95\% CI] \\
+\midrule
+Primary (119)    & 62.2 & 68.1 & \textbf{73.9} & $+5.9$ [$+1.7$, $+10.9$] \\
+Held out (100)   & 67.0 & 76.0 & \textbf{81.0} & $+5.0$ [$-1.0$, $+11.0$] \\
+Pooled (219)     & 64.4 & 71.7 & \textbf{77.2} & $+5.5$ [$+1.8$, $+9.1$] \\
+End-to-end (100) & 67.0 & 76.0 & \textbf{79.0} & $+3.0$ [$-3.0$, $+10.0$] \\
+\bottomrule
+\end{tabular}}
+\label{tab:facts}
+\end{table}
+
+Fact fusion clearly improves over PlugIR: $+12.8$ points pooled ($[+7.8, +17.8]$) and
+$+12.0$ end to end ($[+4.0, +20.0]$), and it is the only query under which the dialog
+improves on the caption alone (73.5\% $\rightarrow$ 77.2\%). Against the caption mix it is
+ahead on every block and significant on the primary and pooled sets, but not on the
+held-out block alone, so we consider this gain consistent but not yet confirmed and will
+extend the evaluation to $\sim$400 targets. Fact fusion also lowers Hits@10 (84.0\%
+$\rightarrow$ 79.0\% vs.\ the mix): it keeps found targets near the top rather than finding
+more. Finally, end-to-end and post-hoc results are on par, and the questions themselves do
+not improve ($\sim$23\% repeated questions, $\sim$30\% answers echoing the caption in both),
+indicating that the gain comes from the query rather than from better questions.

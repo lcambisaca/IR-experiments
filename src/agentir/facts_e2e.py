@@ -37,7 +37,8 @@ def clean_fact(text):
 
 def install(namespace, questioner, caption, facts):
     """Wrap PlugIR's text encoder in `namespace`. `facts` is the live list of confirmed facts (mutated
-    by `extract_fact`). Returns (extract_fact, rewrite_features)."""
+    by `extract_fact`). Returns (extract_fact, rewrite_features, facts_vector); facts_vector(extra) is the
+    fact-fusion vector with one more caption-anchored phrase, used to score a hypothetical fact."""
     original = namespace["get_text_features"]
     cache = {}
 
@@ -59,15 +60,16 @@ def install(namespace, questioner, caption, facts):
                 return facts_vector(extra=text[len(description) + 2:])
         return original(text)
 
-    def extract_fact(question, answer):
-        """One greedy Qwen call; the transport records this function's name as the stage."""
+    def extract_fact(question, answer, keep=True):
+        """One greedy Qwen call; the transport records this function's name as the stage.
+        keep=False only returns the fact (simulated answers must not become confirmed facts)."""
         response = questioner.create(model="local", temperature=0, max_tokens=FACT_TOKENS, n=1, messages=[
             {"role": "system", "content": FACT_PROMPT},
             {"role": "user", "content": f"Description: {caption}\nQuestion: {question}\nAnswer: {answer or ''}"}])
         fact = clean_fact(response["choices"][0]["message"]["content"])
-        if fact:
+        if fact and keep:
             facts.append(fact)
         return fact
 
     namespace["get_text_features"] = get_text_features
-    return extract_fact, original
+    return extract_fact, original, facts_vector
