@@ -1,0 +1,26 @@
+Evaluating 10/2064 targets, 11 states, 50,000 candidate images.
+References: caption_only, raw_dialogue, supplied_plugir (saved queries, not a live LLM).
+Custom experiments: none registered yet
+Loading pinned BLIP text retriever on cuda; first use downloads weights.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 41, in <module>
+    runner.main()
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 182, in main
+    methods, prepared = collect_experiments(root, retriever, pairs, n_states=n_states)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 126, in collect_experiments
+    bundle = prepare(root, retriever, pairs, n_states=N_STATES if n_states is None else n_states, offline=OFFLINE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 89, in prepare_qwen_live
+    return prepare_live_experiment(root, retriever, pairs, n_states=n_states, settings=LIVE,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 409, in prepare_live_experiment
+    image_paths = [resolve_target_image(root / image_root, raw["img"],
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 409, in <listcomp>
+    image_paths = [resolve_target_image(root / image_root, raw["img"],
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 128, in resolve_target_image
+    raise FileNotFoundError(f"Missing {path}. Set IMAGE_ARCHIVE or enable DOWNLOAD_MISSING_TARGETS.")
+FileNotFoundError: Missing /home/bilal/IR-plugir/data/images/unlabeled2017/000000410794.jpg. Set IMAGE_ARCHIVE or enable DOWNLOAD_MISSING_TARGETS.

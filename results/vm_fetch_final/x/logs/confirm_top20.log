@@ -1,0 +1,36 @@
+2026-11-17 19:05:49 START probe_vlm targets 251-260
+2026-11-17 20:51:41 DONE probe_vlm targets 251-260 exit=0
+2026-11-17 20:51:41 START probe_retrieval targets 251-260
+2026-11-17 22:43:43 DONE probe_retrieval targets 251-260 exit=0
+2026-11-17 22:43:43 START probe_vlm targets 261-270
+2026-11-18 00:25:24 DONE probe_vlm targets 261-270 exit=0
+2026-11-18 00:25:24 START probe_retrieval targets 261-270
+2026-11-18 02:27:57 DONE probe_retrieval targets 261-270 exit=0
+2026-11-18 02:27:57 START probe_vlm targets 271-280
+2026-11-18 04:16:13 DONE probe_vlm targets 271-280 exit=0
+2026-11-18 04:16:13 START probe_retrieval targets 271-280
+2026-11-18 06:22:21 DONE probe_retrieval targets 271-280 exit=0
+2026-11-18 06:22:21 START probe_vlm targets 281-290
+2026-11-18 08:16:40 DONE probe_vlm targets 281-290 exit=0
+2026-11-18 08:16:40 START probe_retrieval targets 281-290
+2026-11-18 10:30:44 DONE probe_retrieval targets 281-290 exit=0
+2026-11-18 10:30:44 START probe_vlm targets 291-300
+2026-11-18 12:10:48 DONE probe_vlm targets 291-300 exit=0
+2026-11-18 12:10:48 START probe_retrieval targets 291-300
+2026-11-18 14:13:34 DONE probe_retrieval targets 291-300 exit=0
+2026-11-18 14:13:34 START probe_vlm targets 301-310
+2026-11-18 16:06:08 DONE probe_vlm targets 301-310 exit=0
+2026-11-18 16:06:08 START probe_retrieval targets 301-310
+2026-11-18 18:08:03 DONE probe_retrieval targets 301-310 exit=0
+2026-11-18 18:08:03 START probe_vlm targets 311-320
+2026-11-18 19:53:33 DONE probe_vlm targets 311-320 exit=0
+2026-11-18 19:53:33 START probe_retrieval targets 311-320
+2026-11-18 22:04:21 DONE probe_retrieval targets 311-320 exit=0
+2026-11-18 22:04:21 START probe_vlm targets 321-330
+2026-11-18 23:49:39 DONE probe_vlm targets 321-330 exit=0
+2026-11-18 23:49:39 START probe_retrieval targets 321-330
+2026-11-19 01:56:03 DONE probe_retrieval targets 321-330 exit=0
+2026-11-19 01:56:03 START probe_vlm targets 331-340
+2026-11-19 03:41:32 DONE probe_vlm targets 331-340 exit=0
+2026-11-19 03:41:32 START probe_retrieval targets 331-340
+2026-11-19 04:46:06 PAUSED by user request for arm B (resume: SKIP_PILOT=1 scripts/gcp/confirm_top20_pair.sh)

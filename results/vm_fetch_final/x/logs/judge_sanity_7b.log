@@ -1,0 +1,44 @@
+Loading pinned BLIP text retriever on cuda; first use downloads weights.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:01,  2.25it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:00<00:00,  3.94it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:00<00:00,  5.23it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:00<00:00,  6.35it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00,  6.32it/s]
+07:27:17 sanity 7b target 1/100 judged 33 (2.6/s) rank mismatches 0
+07:27:28 sanity 7b target 2/100 judged 66 (2.8/s) rank mismatches 0
+07:27:40 sanity 7b target 3/100 judged 99 (2.8/s) rank mismatches 0
+07:27:52 sanity 7b target 4/100 judged 132 (2.8/s) rank mismatches 0
+07:28:04 sanity 7b target 5/100 judged 165 (2.8/s) rank mismatches 0
+07:28:16 sanity 7b target 6/100 judged 198 (2.8/s) rank mismatches 0
+07:28:27 sanity 7b target 7/100 judged 231 (2.8/s) rank mismatches 0
+07:28:39 sanity 7b target 8/100 judged 264 (2.8/s) rank mismatches 0
+07:28:51 sanity 7b target 9/100 judged 297 (2.8/s) rank mismatches 0
+07:29:03 sanity 7b target 10/100 judged 330 (2.8/s) rank mismatches 0
+07:29:15 sanity 7b target 11/100 judged 363 (2.8/s) rank mismatches 0
+07:29:27 sanity 7b target 12/100 judged 396 (2.8/s) rank mismatches 0
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/vlm_judge.py", line 265, in <module>
+    {"sanity": run, "rerank": run, "choose": choose, "score": score}[args.mode](args)
+  File "/home/bilal/IR-experiments/scripts/vlm_judge.py", line 152, in run
+    verdicts = judge(dialogue_text(conv, r), files)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/scripts/vlm_judge.py", line 81, in __call__
+    logits = self.model(**inputs).logits[:, -1, :].float()
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py", line 1839, in forward
+    logits = self.lm_head(hidden_states)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.05 GiB. GPU 0 has a total capacity of 22.03 GiB of which 1.72 GiB is free. Including non-PyTorch memory, this process has 20.31 GiB memory in use. Of the allocated memory 17.78 GiB is allocated by PyTorch, and 2.30 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

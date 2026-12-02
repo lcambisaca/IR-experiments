@@ -1,0 +1,31 @@
+2026-11-20 07:05:27 START packing earlier results (arm B + paused pair)
+2026-11-20 07:06:19 packed 48M
+2026-11-20 07:06:19 START sanity 3b
+2026-11-20 07:25:29 DONE sanity 3b exit=0
+2026-11-20 07:25:29 START sanity 7b (downloads ~16 GB once; free 61G)
+2026-11-20 07:29:40 DONE sanity 7b exit=1
+2026-11-20 07:29:40 CHOSEN judge 3b
+2026-11-20 07:29:40 START rerank 3b on 151-250
+2026-11-20 11:59:40 DONE rerank exit=124 (124 = time cap; partial targets still score)
+2026-11-20 11:59:42 SCORED rerank exit=0
+2026-11-20 11:59:42 START qwen-user PlugIR targets 151-160
+2026-11-20 13:10:01 DONE qwen-user PlugIR targets 151-160 exit=0
+2026-11-20 13:10:01 START qwen-user PlugIR targets 161-170
+2026-11-20 14:18:35 DONE qwen-user PlugIR targets 161-170 exit=0
+2026-11-20 14:18:35 START qwen-user PlugIR targets 171-180
+2026-11-20 15:26:37 DONE qwen-user PlugIR targets 171-180 exit=0
+2026-11-20 15:26:37 START qwen-user PlugIR targets 181-190
+2026-11-20 16:40:31 DONE qwen-user PlugIR targets 181-190 exit=0
+2026-11-20 16:40:31 START qwen-user PlugIR targets 191-200
+2026-11-20 17:49:12 DONE qwen-user PlugIR targets 191-200 exit=0
+2026-11-20 17:49:12 START qwen-user PlugIR targets 201-210
+2026-11-20 18:55:45 DONE qwen-user PlugIR targets 201-210 exit=0
+2026-11-20 18:55:45 START qwen-user PlugIR targets 211-220
+2026-11-20 20:09:58 DONE qwen-user PlugIR targets 211-220 exit=0
+2026-11-20 20:09:58 START qwen-user PlugIR targets 221-230
+2026-11-20 21:17:44 DONE qwen-user PlugIR targets 221-230 exit=0
+2026-11-20 21:17:44 START qwen-user PlugIR targets 231-240
+2026-11-20 22:26:39 DONE qwen-user PlugIR targets 231-240 exit=0
+2026-11-20 22:26:39 START qwen-user PlugIR targets 241-250
+2026-11-20 23:37:56 DONE qwen-user PlugIR targets 241-250 exit=0
+2026-11-20 23:37:56 ALL DONE

@@ -1,0 +1,43 @@
+2026-11-17 18:46:21 START arm B pilot (filtered)
+2026-11-17 19:00:31 arm B pilot exit=0
+2026-11-17 19:00:31 START probe_vlm targets 251-260
+2026-11-17 19:00:35 DONE probe_vlm targets 251-260 exit=1
+2026-11-17 19:00:35 START probe_retrieval targets 251-260
+2026-11-17 19:00:37 DONE probe_retrieval targets 251-260 exit=1
+2026-11-17 19:00:37 START probe_vlm targets 261-270
+2026-11-17 19:00:39 DONE probe_vlm targets 261-270 exit=1
+2026-11-17 19:00:39 START probe_retrieval targets 261-270
+2026-11-17 19:00:41 DONE probe_retrieval targets 261-270 exit=1
+2026-11-17 19:00:41 START probe_vlm targets 271-280
+2026-11-17 19:00:43 DONE probe_vlm targets 271-280 exit=1
+2026-11-17 19:00:43 START probe_retrieval targets 271-280
+2026-11-17 19:00:45 DONE probe_retrieval targets 271-280 exit=1
+2026-11-17 19:00:45 START probe_vlm targets 281-290
+2026-11-17 19:00:47 DONE probe_vlm targets 281-290 exit=1
+2026-11-17 19:00:47 START probe_retrieval targets 281-290
+2026-11-17 19:00:49 DONE probe_retrieval targets 281-290 exit=1
+2026-11-17 19:00:49 START probe_vlm targets 291-300
+2026-11-17 19:00:51 DONE probe_vlm targets 291-300 exit=1
+2026-11-17 19:00:51 START probe_retrieval targets 291-300
+2026-11-17 19:00:53 DONE probe_retrieval targets 291-300 exit=1
+2026-11-17 19:00:53 START probe_vlm targets 301-310
+2026-11-17 19:00:55 DONE probe_vlm targets 301-310 exit=1
+2026-11-17 19:00:56 START probe_retrieval targets 301-310
+2026-11-17 19:00:58 DONE probe_retrieval targets 301-310 exit=1
+2026-11-17 19:00:58 START probe_vlm targets 311-320
+2026-11-17 19:01:00 DONE probe_vlm targets 311-320 exit=1
+2026-11-17 19:01:00 START probe_retrieval targets 311-320
+2026-11-17 19:01:02 DONE probe_retrieval targets 311-320 exit=1
+2026-11-17 19:01:02 START probe_vlm targets 321-330
+2026-11-17 19:01:04 DONE probe_vlm targets 321-330 exit=1
+2026-11-17 19:01:04 START probe_retrieval targets 321-330
+2026-11-17 19:01:06 DONE probe_retrieval targets 321-330 exit=1
+2026-11-17 19:01:06 START probe_vlm targets 331-340
+2026-11-17 19:01:08 DONE probe_vlm targets 331-340 exit=1
+2026-11-17 19:01:08 START probe_retrieval targets 331-340
+2026-11-17 19:01:10 DONE probe_retrieval targets 331-340 exit=1
+2026-11-17 19:01:10 START probe_vlm targets 341-350
+2026-11-17 19:01:12 DONE probe_vlm targets 341-350 exit=1
+2026-11-17 19:01:12 START probe_retrieval targets 341-350
+2026-11-17 19:01:14 DONE probe_retrieval targets 341-350 exit=1
+2026-11-17 19:01:14 ALL DONE

@@ -1,0 +1,90 @@
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)
+Traceback (most recent call last):
+  File "/home/bilal/IR-experiments/scripts/run_plugir_live.py", line 19, in <module>
+    import run_evaluation as runner  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bilal/IR-experiments/run_evaluation.py", line 22, in <module>
+    from agentir.live import LiveSettings
+  File "/home/bilal/IR-experiments/src/agentir/live.py", line 22, in <module>
+    from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
+ImportError: cannot import name 'WRITES' from 'agentir.retrieval_selector' (/home/bilal/IR-experiments/src/agentir/retrieval_selector.py)

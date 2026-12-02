@@ -1,0 +1,19 @@
+2026-11-24 18:30:55 START night (safety shutdown in 600 min)
+2026-11-24 18:30:55 START qwen-user PlugIR targets 251-260
+2026-11-24 19:38:48 DONE qwen-user PlugIR targets 251-260 exit=0
+2026-11-24 19:38:48 START qwen-user PlugIR targets 261-270
+2026-11-24 20:44:20 DONE qwen-user PlugIR targets 261-270 exit=0
+2026-11-24 20:44:20 START qwen-user PlugIR targets 271-280
+2026-11-24 21:56:44 DONE qwen-user PlugIR targets 271-280 exit=0
+2026-11-24 21:56:44 START qwen-user PlugIR targets 281-290
+2026-11-24 23:06:07 DONE qwen-user PlugIR targets 281-290 exit=0
+2026-11-24 23:06:07 START qwen-user PlugIR targets 291-300
+2026-11-25 00:16:38 DONE qwen-user PlugIR targets 291-300 exit=0
+2026-11-25 00:16:38 START qwen-user PlugIR targets 301-310
+2026-11-25 01:31:18 DONE qwen-user PlugIR targets 301-310 exit=0
+exported 60 conversations to results/conversations/plugir_qwen_qwenuser_targets_251_plus.json
+2026-11-25 01:31:21 EXPORTED exit=0
+2026-11-25 01:31:21 START rerank 3b on new targets (cap 165 min)
+2026-11-25 04:09:25 DONE rerank exit=0 (124 = time cap; finished targets still score)
+2026-11-25 04:09:26 SCORED rerank exit=0
+2026-11-25 04:09:26 ALL DONE after 578 min; powering off in 20 min

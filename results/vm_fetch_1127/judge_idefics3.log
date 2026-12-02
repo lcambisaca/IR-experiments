@@ -1,0 +1,18 @@
+2026-11-27 10:26:29 START (safety shutdown in 660 min)
+2026-11-27 10:26:29 START 3B caption-only on Devin's 119 chats, depth 50 (cap 120 min)
+2026-11-27 11:23:38 DONE caption-only exit=0
+2026-11-27 11:23:38 COCO images on disk: 123403
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+Fetching 14 files:   7%|▋         | 1/14 [00:00<00:02,  6.44it/s]Fetching 14 files:  43%|████▎     | 6/14 [01:11<01:39, 12.46s/it]Fetching 14 files: 100%|██████████| 14/14 [01:11<00:00,  5.08s/it]
+/home/bilal/.cache/huggingface/hub/models--HuggingFaceM4--Idefics3-8B-Llama3/snapshots/fddb4ff79181e55a994674777e06cd5456ce3dc3
+2026-11-27 11:24:50 model download exit=0
+2026-11-27 11:24:50 START check: idefics3, 20 targets, round 0, top 20
+2026-11-27 11:26:21 check exit=0
+CHECK rows 400 labels {'accept': 238, 'partial': 78, 'reject': 84} target accept 0.89 (n=19) wrong accept 0.58 mean label_mass 0.99
+CHECK PASSED
+2026-11-27 11:26:21 START rerank idefics3 depth 20, stop at rank 1 (cap 581 min)
+2026-11-27 12:24:55 DONE rerank exit=0 (124 = time cap; finished targets still score)
+2026-11-27 12:24:55 ALL DONE after 118 min; powering off in 20 min

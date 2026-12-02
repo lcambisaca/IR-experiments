@@ -1,0 +1,191 @@
+Evaluating 3/2064 targets, 4 states, 50,000 candidate images.
+References: caption_only, raw_dialogue, supplied_plugir (saved queries, not a live LLM).
+Custom experiments: none registered yet
+Loading pinned BLIP text retriever on cuda; first use downloads weights.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Original PlugIR + Qwen: 3 target(s), 4 states. Checkpoints: /home/bilal/IR-experiments/runs/live_upstream/46a786c4c2a0727131fa
+Loading Qwen/Qwen3-4B-Instruct-2507; first use downloads several GB.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  3.04it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00,  2.74it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00,  4.12it/s]
+/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+Downloading one target image: unlabeled2017/000000045955.jpg
+Downloading one target image: unlabeled2017/000000358826.jpg
+Downloading one target image: unlabeled2017/000000249157.jpg
+Downloading one target image: unlabeled2017/000000388226.jpg
+Downloading one target image: unlabeled2017/000000511021.jpg
+Downloading one target image: unlabeled2017/000000107888.jpg
+Downloading one target image: unlabeled2017/000000359824.jpg
+Downloading one target image: unlabeled2017/000000388505.jpg
+Downloading one target image: unlabeled2017/000000003026.jpg
+Downloading one target image: unlabeled2017/000000005603.jpg
+Downloading one target image: unlabeled2017/000000552173.jpg
+Downloading one target image: unlabeled2017/000000320060.jpg
+Downloading one target image: unlabeled2017/000000281651.jpg
+Downloading one target image: unlabeled2017/000000116301.jpg
+Downloading one target image: unlabeled2017/000000064788.jpg
+Downloading one target image: unlabeled2017/000000576807.jpg
+Loading Qwen/Qwen2.5-VL-3B-Instruct; first use downloads several GB.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.47it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.98it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.88it/s]
+/home/bilal/IR-experiments/.venv/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+Loading Salesforce/blip2-flan-t5-xl; first use downloads several GB.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:50<00:50, 50.05s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:20<00:00, 38.78s/it]Loading checkpoint shards: 100%|██████████| 2/2 [01:20<00:00, 40.48s/it]
+State 1: What color is the bathroom paint and what type of damage is visible on the toilet? -> a decrepit bathroom painted green shows a broken toilet and a black bag d
+Query: A run-down bathroom, painted green, features a malfunctioning toilet and a black bag hanging from a towel rack.
+Target rank: 1/50000 (saved)
+Downloading one target image: unlabeled2017/000000327172.jpg
+Downloading one target image: unlabeled2017/000000186195.jpg
+Downloading one target image: unlabeled2017/000000181171.jpg
+Downloading one target image: unlabeled2017/000000368075.jpg
+Downloading one target image: unlabeled2017/000000557927.jpg
+Downloading one target image: unlabeled2017/000000581274.jpg
+Downloading one target image: unlabeled2017/000000108936.jpg
+State 2: What color are the tiles in the bathroom? -> green
+Query: a decrepit bathroom with green paint and green tiles shows a broken toilet and a black bag dangling from a towel rack
+Target rank: 2/50000 (saved)
+Downloading one target image: unlabeled2017/000000028636.jpg
+Downloading one target image: unlabeled2017/000000384719.jpg
+Downloading one target image: unlabeled2017/000000145449.jpg
+Downloading one target image: unlabeled2017/000000474982.jpg
+Downloading one target image: unlabeled2017/000000568344.jpg
+State 3: What color is the bag dangling from the towel rack? -> black
+Query: A run-down bathroom, featuring green paint and green tiles, displays a broken toilet and a black bag hanging from a towel rack.
+Target rank: 2/50000 (saved)
+Downloading one target image: unlabeled2017/000000295004.jpg
+Downloading one target image: unlabeled2017/000000409015.jpg
+Downloading one target image: unlabeled2017/000000512874.jpg
+Downloading one target image: unlabeled2017/000000544675.jpg
+Downloading one target image: unlabeled2017/000000311365.jpg
+Downloading one target image: unlabeled2017/000000019506.jpg
+Downloading one target image: unlabeled2017/000000131745.jpg
+Downloading one target image: unlabeled2017/000000553785.jpg
+Downloading one target image: unlabeled2017/000000050121.jpg
+Downloading one target image: unlabeled2017/000000364702.jpg
+Downloading one target image: unlabeled2017/000000431535.jpg
+Downloading one target image: unlabeled2017/000000256163.jpg
+Downloading one target image: unlabeled2017/000000475842.jpg
+Downloading one target image: unlabeled2017/000000112095.jpg
+Downloading one target image: unlabeled2017/000000561110.jpg
+State 1: What type of rustic building are the people standing in front of? -> a rustic building
+Query: people are standing in front of a rustic building as a truck drives by
+Target rank: 43/50000 (saved)
+Downloading one target image: unlabeled2017/000000037693.jpg
+Downloading one target image: unlabeled2017/000000559885.jpg
+Downloading one target image: unlabeled2017/000000047132.jpg
+Downloading one target image: unlabeled2017/000000496661.jpg
+Downloading one target image: unlabeled2017/000000580547.jpg
+Downloading one target image: unlabeled2017/000000097016.jpg
+Downloading one target image: unlabeled2017/000000487424.jpg
+State 2: What color is the truck driving by the rustic building? -> blue
+Query: people are standing in front of a rustic building as a blue truck drives by
+Target rank: 56/50000 (saved)
+Downloading one target image: unlabeled2017/000000348698.jpg
+Downloading one target image: unlabeled2017/000000429599.jpg
+Downloading one target image: unlabeled2017/000000131477.jpg
+Downloading one target image: unlabeled2017/000000039582.jpg
+Downloading one target image: unlabeled2017/000000577778.jpg
+Downloading one target image: unlabeled2017/000000309076.jpg
+Downloading one target image: unlabeled2017/000000491299.jpg
+Downloading one target image: unlabeled2017/000000517873.jpg
+State 3: What type of trailer is attached to the blue truck driving by the rustic building? -> a trailer
+Query: people are standing in front of a rustic building as a blue truck with a trailer drives by
+Target rank: 64/50000 (saved)
+Downloading one target image: unlabeled2017/000000390033.jpg
+Downloading one target image: unlabeled2017/000000534622.jpg
+Downloading one target image: unlabeled2017/000000007990.jpg
+Downloading one target image: unlabeled2017/000000326671.jpg
+Downloading one target image: unlabeled2017/000000576563.jpg
+Downloading one target image: unlabeled2017/000000085523.jpg
+Downloading one target image: unlabeled2017/000000500053.jpg
+Downloading one target image: unlabeled2017/000000380731.jpg
+Downloading one target image: unlabeled2017/000000053986.jpg
+Downloading one target image: unlabeled2017/000000389044.jpg
+Downloading one target image: unlabeled2017/000000088654.jpg
+Downloading one target image: unlabeled2017/000000149689.jpg
+Downloading one target image: unlabeled2017/000000216667.jpg
+Downloading one target image: unlabeled2017/000000273349.jpg
+Downloading one target image: unlabeled2017/000000012309.jpg
+Downloading one target image: unlabeled2017/000000470132.jpg
+Downloading one target image: unlabeled2017/000000556939.jpg
+Downloading one target image: unlabeled2017/000000371464.jpg
+Downloading one target image: unlabeled2017/000000196408.jpg
+State 1: What type of horse is the rider riding? -> a horse
+Query: a lone rider on a horse travels over a grassy field with snow-capped mountains in the background
+Target rank: 1/50000 (saved)
+Downloading one target image: unlabeled2017/000000049116.jpg
+Downloading one target image: unlabeled2017/000000499921.jpg
+Downloading one target image: unlabeled2017/000000581603.jpg
+Downloading one target image: unlabeled2017/000000028772.jpg
+Downloading one target image: unlabeled2017/000000544842.jpg
+Downloading one target image: unlabeled2017/000000256857.jpg
+Downloading one target image: unlabeled2017/000000423499.jpg
+Downloading one target image: unlabeled2017/000000333949.jpg
+Downloading one target image: unlabeled2017/000000272734.jpg
+State 2: What color is the rider's clothing? -> white
+Query: a lone rider in white clothing rides a horse over a grassy field with snow-capped mountains in the background
+Target rank: 2/50000 (saved)
+Downloading one target image: unlabeled2017/000000566599.jpg
+Downloading one target image: unlabeled2017/000000381103.jpg
+Downloading one target image: unlabeled2017/000000129515.jpg
+Downloading one target image: unlabeled2017/000000010003.jpg
+State 3: What color is the horse the rider is riding? -> white
+Query: a lone rider on a white horse travels over a grassy field with snow-capped mountains in the background, wearing white clothing
+Target rank: 2/50000 (saved)
+Enabled comparison methods: live_probe_vlm_clusters_qwen_facts_e2e, live_raw_same_dialogue
+caption_only: state 0/3, 3 targets complete
+caption_only: state 1/3, 3 targets complete
+caption_only: state 2/3, 3 targets complete
+caption_only: state 3/3, 3 targets complete
+raw_dialogue: state 0/3, 3 targets complete
+raw_dialogue: state 1/3, 3 targets complete
+raw_dialogue: state 2/3, 3 targets complete
+raw_dialogue: state 3/3, 3 targets complete
+supplied_plugir: state 0/3, 3 targets complete
+supplied_plugir: state 1/3, 3 targets complete
+supplied_plugir: state 2/3, 3 targets complete
+supplied_plugir: state 3/3, 3 targets complete
+live_probe_vlm_clusters_qwen_facts_e2e: state 0/3, 3 targets complete
+live_probe_vlm_clusters_qwen_facts_e2e: state 1/3, 3 targets complete
+live_probe_vlm_clusters_qwen_facts_e2e: state 2/3, 3 targets complete
+live_probe_vlm_clusters_qwen_facts_e2e: state 3/3, 3 targets complete
+live_raw_same_dialogue: state 0/3, 3 targets complete
+live_raw_same_dialogue: state 1/3, 3 targets complete
+live_raw_same_dialogue: state 2/3, 3 targets complete
+live_raw_same_dialogue: state 3/3, 3 targets complete
+
+Method                         State    Recall@10      Hits@10
+caption_only                       0       66.67%       66.67%
+caption_only                       1       66.67%       66.67%
+caption_only                       2       66.67%       66.67%
+caption_only                       3       66.67%       66.67%
+raw_dialogue                       0       66.67%       66.67%
+raw_dialogue                       1       66.67%       66.67%
+raw_dialogue                       2       66.67%       66.67%
+raw_dialogue                       3       66.67%       66.67%
+supplied_plugir                    0       66.67%       66.67%
+supplied_plugir                    1       66.67%       66.67%
+supplied_plugir                    2       66.67%       66.67%
+supplied_plugir                    3       66.67%       66.67%
+live_probe_vlm_clusters_qwen_facts_e2e     0       66.67%       66.67%
+live_probe_vlm_clusters_qwen_facts_e2e     1       66.67%       66.67%
+live_probe_vlm_clusters_qwen_facts_e2e     2       66.67%       66.67%
+live_probe_vlm_clusters_qwen_facts_e2e     3       66.67%       66.67%
+live_raw_same_dialogue             0       66.67%       66.67%
+live_raw_same_dialogue             1       66.67%       66.67%
+live_raw_same_dialogue             2       66.67%       66.67%
+live_raw_same_dialogue             3       66.67%       66.67%
+
+Overall BRI (lower is better):
+  caption_only: 1.253733
+  raw_dialogue: 1.253733
+  supplied_plugir: 1.245795
+  live_probe_vlm_clusters_qwen_facts_e2e: 1.253733
+  live_raw_same_dialogue: 1.026855
+
+Saved comparison files to: /home/bilal/IR-experiments/runs/experiments/20261117T001236942738Z
+Open rank_comparison.csv for side-by-side target ranks; report.json includes query history.

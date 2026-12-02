@@ -1,0 +1,6 @@
+Loading pinned BLIP text retriever on cuda; first use downloads weights.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 16.97it/s]
+10:27:11 rerank 3b target 1/119 judged 134 (4.1/s) rank mismatches 0
+10:27:40 rerank 3b target 2/119 judged 256 (4.1/s) rank mismatches 0

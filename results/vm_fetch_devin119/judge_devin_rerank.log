@@ -1,0 +1,131 @@
+Loading pinned BLIP text retriever on cuda; first use downloads weights.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.49it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.07it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]
+05:30:04 rerank 3b target 1/119 judged 550 (3.6/s) rank mismatches 0
+05:32:35 rerank 3b target 2/119 judged 1100 (3.6/s) rank mismatches 0
+05:35:08 rerank 3b target 3/119 judged 1650 (3.6/s) rank mismatches 0
+05:37:43 rerank 3b target 4/119 judged 2200 (3.6/s) rank mismatches 1
+05:40:14 rerank 3b target 5/119 judged 2750 (3.6/s) rank mismatches 5
+05:42:51 rerank 3b target 6/119 judged 3300 (3.6/s) rank mismatches 5
+05:45:23 rerank 3b target 7/119 judged 3850 (3.6/s) rank mismatches 5
+05:47:58 rerank 3b target 8/119 judged 4400 (3.6/s) rank mismatches 5
+05:50:32 rerank 3b target 9/119 judged 4950 (3.6/s) rank mismatches 5
+05:53:02 rerank 3b target 10/119 judged 5500 (3.6/s) rank mismatches 5
+05:55:33 rerank 3b target 11/119 judged 6050 (3.6/s) rank mismatches 5
+05:58:05 rerank 3b target 12/119 judged 6600 (3.6/s) rank mismatches 5
+06:00:39 rerank 3b target 13/119 judged 7150 (3.6/s) rank mismatches 5
+06:03:08 rerank 3b target 14/119 judged 7700 (3.6/s) rank mismatches 5
+06:05:46 rerank 3b target 15/119 judged 8250 (3.6/s) rank mismatches 5
+06:08:23 rerank 3b target 16/119 judged 8800 (3.6/s) rank mismatches 5
+06:11:01 rerank 3b target 17/119 judged 9350 (3.6/s) rank mismatches 5
+06:13:31 rerank 3b target 18/119 judged 9900 (3.6/s) rank mismatches 5
+06:16:01 rerank 3b target 19/119 judged 10450 (3.6/s) rank mismatches 5
+06:18:35 rerank 3b target 20/119 judged 11000 (3.6/s) rank mismatches 5
+06:21:08 rerank 3b target 21/119 judged 11550 (3.6/s) rank mismatches 6
+06:23:40 rerank 3b target 22/119 judged 12100 (3.6/s) rank mismatches 6
+06:26:12 rerank 3b target 23/119 judged 12650 (3.6/s) rank mismatches 6
+06:28:46 rerank 3b target 24/119 judged 13200 (3.6/s) rank mismatches 6
+06:31:16 rerank 3b target 25/119 judged 13750 (3.6/s) rank mismatches 6
+06:33:52 rerank 3b target 26/119 judged 14300 (3.6/s) rank mismatches 6
+06:36:23 rerank 3b target 27/119 judged 14850 (3.6/s) rank mismatches 6
+06:39:04 rerank 3b target 28/119 judged 15400 (3.6/s) rank mismatches 6
+06:41:38 rerank 3b target 29/119 judged 15950 (3.6/s) rank mismatches 6
+06:44:09 rerank 3b target 30/119 judged 16500 (3.6/s) rank mismatches 6
+06:46:43 rerank 3b target 31/119 judged 17050 (3.6/s) rank mismatches 6
+06:49:17 rerank 3b target 32/119 judged 17600 (3.6/s) rank mismatches 6
+06:51:49 rerank 3b target 33/119 judged 18150 (3.6/s) rank mismatches 6
+06:54:20 rerank 3b target 34/119 judged 18700 (3.6/s) rank mismatches 6
+06:56:56 rerank 3b target 35/119 judged 19250 (3.6/s) rank mismatches 6
+06:59:38 rerank 3b target 36/119 judged 19800 (3.6/s) rank mismatches 6
+07:02:07 rerank 3b target 37/119 judged 20350 (3.6/s) rank mismatches 6
+07:04:37 rerank 3b target 38/119 judged 20900 (3.6/s) rank mismatches 6
+07:07:12 rerank 3b target 39/119 judged 21450 (3.6/s) rank mismatches 6
+07:09:44 rerank 3b target 40/119 judged 22000 (3.6/s) rank mismatches 6
+07:12:12 rerank 3b target 41/119 judged 22550 (3.6/s) rank mismatches 7
+07:14:49 rerank 3b target 42/119 judged 23100 (3.6/s) rank mismatches 7
+07:17:19 rerank 3b target 43/119 judged 23650 (3.6/s) rank mismatches 8
+07:19:56 rerank 3b target 44/119 judged 24200 (3.6/s) rank mismatches 8
+07:22:28 rerank 3b target 45/119 judged 24750 (3.6/s) rank mismatches 8
+07:25:05 rerank 3b target 46/119 judged 25300 (3.6/s) rank mismatches 8
+07:27:39 rerank 3b target 47/119 judged 25850 (3.6/s) rank mismatches 8
+07:30:10 rerank 3b target 48/119 judged 26400 (3.6/s) rank mismatches 9
+07:32:41 rerank 3b target 49/119 judged 26950 (3.6/s) rank mismatches 9
+07:35:16 rerank 3b target 50/119 judged 27500 (3.6/s) rank mismatches 9
+07:37:45 rerank 3b target 51/119 judged 28050 (3.6/s) rank mismatches 9
+07:40:20 rerank 3b target 52/119 judged 28600 (3.6/s) rank mismatches 10
+07:42:51 rerank 3b target 53/119 judged 29150 (3.6/s) rank mismatches 10
+07:45:31 rerank 3b target 54/119 judged 29700 (3.6/s) rank mismatches 10
+07:48:04 rerank 3b target 55/119 judged 30250 (3.6/s) rank mismatches 10
+07:50:39 rerank 3b target 56/119 judged 30800 (3.6/s) rank mismatches 10
+07:53:10 rerank 3b target 57/119 judged 31350 (3.6/s) rank mismatches 10
+07:55:41 rerank 3b target 58/119 judged 31900 (3.6/s) rank mismatches 10
+07:58:15 rerank 3b target 59/119 judged 32450 (3.6/s) rank mismatches 10
+08:00:49 rerank 3b target 60/119 judged 33000 (3.6/s) rank mismatches 10
+08:03:21 rerank 3b target 61/119 judged 33550 (3.6/s) rank mismatches 10
+08:05:55 rerank 3b target 62/119 judged 34100 (3.6/s) rank mismatches 13
+08:08:27 rerank 3b target 63/119 judged 34650 (3.6/s) rank mismatches 13
+08:11:05 rerank 3b target 64/119 judged 35200 (3.6/s) rank mismatches 14
+08:13:37 rerank 3b target 65/119 judged 35750 (3.6/s) rank mismatches 14
+08:16:07 rerank 3b target 66/119 judged 36300 (3.6/s) rank mismatches 14
+08:18:37 rerank 3b target 67/119 judged 36850 (3.6/s) rank mismatches 14
+08:21:08 rerank 3b target 68/119 judged 37400 (3.6/s) rank mismatches 14
+08:23:41 rerank 3b target 69/119 judged 37950 (3.6/s) rank mismatches 14
+08:26:12 rerank 3b target 70/119 judged 38500 (3.6/s) rank mismatches 14
+08:28:47 rerank 3b target 71/119 judged 39050 (3.6/s) rank mismatches 14
+08:31:21 rerank 3b target 72/119 judged 39600 (3.6/s) rank mismatches 14
+08:33:48 rerank 3b target 73/119 judged 40150 (3.6/s) rank mismatches 14
+08:36:21 rerank 3b target 74/119 judged 40700 (3.6/s) rank mismatches 14
+08:38:52 rerank 3b target 75/119 judged 41250 (3.6/s) rank mismatches 14
+08:41:25 rerank 3b target 76/119 judged 41800 (3.6/s) rank mismatches 14
+08:43:56 rerank 3b target 77/119 judged 42350 (3.6/s) rank mismatches 15
+08:46:28 rerank 3b target 78/119 judged 42900 (3.6/s) rank mismatches 15
+08:49:00 rerank 3b target 79/119 judged 43450 (3.6/s) rank mismatches 15
+08:51:34 rerank 3b target 80/119 judged 44000 (3.6/s) rank mismatches 15
+08:54:08 rerank 3b target 81/119 judged 44550 (3.6/s) rank mismatches 15
+08:56:39 rerank 3b target 82/119 judged 45100 (3.6/s) rank mismatches 15
+08:59:07 rerank 3b target 83/119 judged 45650 (3.6/s) rank mismatches 15
+09:01:44 rerank 3b target 84/119 judged 46200 (3.6/s) rank mismatches 15
+09:04:17 rerank 3b target 85/119 judged 46750 (3.6/s) rank mismatches 17
+09:06:55 rerank 3b target 86/119 judged 47300 (3.6/s) rank mismatches 17
+09:09:27 rerank 3b target 87/119 judged 47850 (3.6/s) rank mismatches 17
+09:11:57 rerank 3b target 88/119 judged 48400 (3.6/s) rank mismatches 18
+09:14:27 rerank 3b target 89/119 judged 48950 (3.6/s) rank mismatches 18
+09:17:01 rerank 3b target 90/119 judged 49500 (3.6/s) rank mismatches 18
+09:19:33 rerank 3b target 91/119 judged 50050 (3.6/s) rank mismatches 18
+09:22:06 rerank 3b target 92/119 judged 50600 (3.6/s) rank mismatches 18
+09:24:40 rerank 3b target 93/119 judged 51150 (3.6/s) rank mismatches 18
+09:27:10 rerank 3b target 94/119 judged 51700 (3.6/s) rank mismatches 18
+09:29:42 rerank 3b target 95/119 judged 52250 (3.6/s) rank mismatches 20
+09:32:15 rerank 3b target 96/119 judged 52800 (3.6/s) rank mismatches 20
+09:34:49 rerank 3b target 97/119 judged 53350 (3.6/s) rank mismatches 20
+09:37:19 rerank 3b target 98/119 judged 53900 (3.6/s) rank mismatches 20
+09:39:53 rerank 3b target 99/119 judged 54450 (3.6/s) rank mismatches 20
+09:42:25 rerank 3b target 100/119 judged 55000 (3.6/s) rank mismatches 23
+09:44:58 rerank 3b target 101/119 judged 55550 (3.6/s) rank mismatches 23
+09:47:32 rerank 3b target 102/119 judged 56100 (3.6/s) rank mismatches 23
+09:50:06 rerank 3b target 103/119 judged 56650 (3.6/s) rank mismatches 23
+09:52:39 rerank 3b target 104/119 judged 57200 (3.6/s) rank mismatches 23
+09:55:10 rerank 3b target 105/119 judged 57750 (3.6/s) rank mismatches 25
+09:57:43 rerank 3b target 106/119 judged 58300 (3.6/s) rank mismatches 25
+10:00:15 rerank 3b target 107/119 judged 58850 (3.6/s) rank mismatches 25
+10:02:50 rerank 3b target 108/119 judged 59400 (3.6/s) rank mismatches 25
+10:05:21 rerank 3b target 109/119 judged 59950 (3.6/s) rank mismatches 25
+10:07:52 rerank 3b target 110/119 judged 60500 (3.6/s) rank mismatches 25
+10:10:29 rerank 3b target 111/119 judged 61050 (3.6/s) rank mismatches 25
+10:13:01 rerank 3b target 112/119 judged 61600 (3.6/s) rank mismatches 25
+10:15:43 rerank 3b target 113/119 judged 62150 (3.6/s) rank mismatches 25
+10:18:14 rerank 3b target 114/119 judged 62700 (3.6/s) rank mismatches 29
+10:20:49 rerank 3b target 115/119 judged 63250 (3.6/s) rank mismatches 30
+10:23:25 rerank 3b target 116/119 judged 63800 (3.6/s) rank mismatches 30
+10:25:57 rerank 3b target 117/119 judged 64350 (3.6/s) rank mismatches 30
+117 complete targets, last round 10
+       plugir  H@10  70.1  82.9  89.7  92.3  94.9  94.9  95.7  95.7  97.4  98.3  98.3
+               R@10  70.1  79.5  86.3  84.6  88.0  87.2  88.0  88.0  89.7  90.6  90.6
+ accept_first  H@10  74.4  85.5  91.5  94.9  97.4  97.4  97.4  98.3  98.3  99.1  99.1
+               R@10  74.4  81.2  88.0  89.7  90.6  91.5  89.7  90.6  94.0  92.3  91.5
+   three_tier  H@10  74.4  85.5  91.5  94.9  97.4  97.4  97.4  98.3  98.3  99.1  99.1
+               R@10  74.4  81.2  88.0  89.7  90.6  91.5  89.7  90.6  94.0  92.3  91.5
+     p_accept  H@10  70.9  81.2  87.2  88.9  92.3  94.0  94.9  96.6  96.6  97.4  98.3
+               R@10  70.9  71.8  81.2  79.5  85.5  84.6  85.5  87.2  88.0  88.9  89.7
+accept_first - plugir H@10 by round [round, mean, 2.5%, 97.5%]: [[0, 4.3, 0.0, 8.5], [1, 2.6, -1.7, 6.8], [2, 1.7, -1.7, 5.1], [3, 2.6, -0.9, 6.0], [4, 2.6, 0.0, 6.0], [5, 2.6, 0.0, 6.0], [6, 1.7, 0.0, 4.3], [7, 2.6, 0.0, 6.0], [8, 0.9, 0.0, 2.6], [9, 0.9, 0.0, 2.6], [10, 0.9, 0.0, 2.6]]

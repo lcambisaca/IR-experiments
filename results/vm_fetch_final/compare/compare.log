@@ -1,0 +1,126 @@
+2026-11-24 00:01:15 single-photo rerank finished; safety shutdown +330 min
+2026-11-24 00:01:15 START smoke test (1 target)
+Loading pinned BLIP text retriever on cuda; first use downloads weights.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.37it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.34it/s]
+00:04:03 compare target 1/1 rounds 11 (4.2/min) rank mismatches 0
+2026-11-24 00:04:04 DONE smoke exit=0
+2026-11-24 00:04:04 START compare all 100
+Loading pinned BLIP text retriever on cuda; first use downloads weights.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 16.77it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 16.73it/s]
+00:04:13 compare target 1/100 rounds 0 (0.0/min) rank mismatches 0
+00:06:55 compare target 2/100 rounds 11 (4.1/min) rank mismatches 0
+00:09:35 compare target 3/100 rounds 22 (4.1/min) rank mismatches 0
+00:12:17 compare target 4/100 rounds 33 (4.1/min) rank mismatches 0
+00:14:57 compare target 5/100 rounds 44 (4.1/min) rank mismatches 0
+00:17:38 compare target 6/100 rounds 55 (4.1/min) rank mismatches 0
+00:20:19 compare target 7/100 rounds 66 (4.1/min) rank mismatches 0
+00:22:59 compare target 8/100 rounds 77 (4.1/min) rank mismatches 0
+00:25:40 compare target 9/100 rounds 88 (4.1/min) rank mismatches 0
+00:28:20 compare target 10/100 rounds 99 (4.1/min) rank mismatches 0
+00:31:00 compare target 11/100 rounds 110 (4.1/min) rank mismatches 0
+00:33:41 compare target 12/100 rounds 121 (4.1/min) rank mismatches 0
+00:36:21 compare target 13/100 rounds 132 (4.1/min) rank mismatches 0
+00:39:04 compare target 14/100 rounds 143 (4.1/min) rank mismatches 0
+00:41:44 compare target 15/100 rounds 154 (4.1/min) rank mismatches 0
+00:44:24 compare target 16/100 rounds 165 (4.1/min) rank mismatches 0
+00:47:05 compare target 17/100 rounds 176 (4.1/min) rank mismatches 0
+00:49:45 compare target 18/100 rounds 187 (4.1/min) rank mismatches 0
+00:52:26 compare target 19/100 rounds 198 (4.1/min) rank mismatches 0
+00:55:06 compare target 20/100 rounds 209 (4.1/min) rank mismatches 0
+00:57:47 compare target 21/100 rounds 220 (4.1/min) rank mismatches 0
+01:00:28 compare target 22/100 rounds 231 (4.1/min) rank mismatches 0
+01:03:08 compare target 23/100 rounds 242 (4.1/min) rank mismatches 0
+01:05:48 compare target 24/100 rounds 253 (4.1/min) rank mismatches 0
+01:08:29 compare target 25/100 rounds 264 (4.1/min) rank mismatches 0
+01:11:10 compare target 26/100 rounds 275 (4.1/min) rank mismatches 0
+01:13:51 compare target 27/100 rounds 286 (4.1/min) rank mismatches 0
+01:16:32 compare target 28/100 rounds 297 (4.1/min) rank mismatches 0
+01:19:12 compare target 29/100 rounds 308 (4.1/min) rank mismatches 0
+01:21:55 compare target 30/100 rounds 319 (4.1/min) rank mismatches 0
+01:24:35 compare target 31/100 rounds 330 (4.1/min) rank mismatches 0
+01:27:16 compare target 32/100 rounds 341 (4.1/min) rank mismatches 0
+01:29:58 compare target 33/100 rounds 352 (4.1/min) rank mismatches 0
+01:32:39 compare target 34/100 rounds 363 (4.1/min) rank mismatches 0
+01:35:20 compare target 35/100 rounds 374 (4.1/min) rank mismatches 0
+01:38:01 compare target 36/100 rounds 385 (4.1/min) rank mismatches 0
+01:40:42 compare target 37/100 rounds 396 (4.1/min) rank mismatches 0
+01:43:22 compare target 38/100 rounds 407 (4.1/min) rank mismatches 0
+01:46:03 compare target 39/100 rounds 418 (4.1/min) rank mismatches 0
+01:48:43 compare target 40/100 rounds 429 (4.1/min) rank mismatches 0
+01:51:24 compare target 41/100 rounds 440 (4.1/min) rank mismatches 0
+01:54:04 compare target 42/100 rounds 451 (4.1/min) rank mismatches 0
+01:56:44 compare target 43/100 rounds 462 (4.1/min) rank mismatches 0
+01:59:24 compare target 44/100 rounds 473 (4.1/min) rank mismatches 0
+02:02:06 compare target 45/100 rounds 484 (4.1/min) rank mismatches 0
+02:04:46 compare target 46/100 rounds 495 (4.1/min) rank mismatches 0
+02:07:27 compare target 47/100 rounds 506 (4.1/min) rank mismatches 0
+02:10:08 compare target 48/100 rounds 517 (4.1/min) rank mismatches 0
+02:12:48 compare target 49/100 rounds 528 (4.1/min) rank mismatches 0
+02:15:29 compare target 50/100 rounds 539 (4.1/min) rank mismatches 0
+02:18:10 compare target 51/100 rounds 550 (4.1/min) rank mismatches 0
+02:20:51 compare target 52/100 rounds 561 (4.1/min) rank mismatches 0
+02:23:32 compare target 53/100 rounds 572 (4.1/min) rank mismatches 0
+02:26:12 compare target 54/100 rounds 583 (4.1/min) rank mismatches 0
+02:28:53 compare target 55/100 rounds 594 (4.1/min) rank mismatches 0
+02:31:34 compare target 56/100 rounds 605 (4.1/min) rank mismatches 0
+02:34:16 compare target 57/100 rounds 616 (4.1/min) rank mismatches 0
+02:36:57 compare target 58/100 rounds 627 (4.1/min) rank mismatches 0
+02:39:39 compare target 59/100 rounds 638 (4.1/min) rank mismatches 0
+02:42:19 compare target 60/100 rounds 649 (4.1/min) rank mismatches 0
+02:44:59 compare target 61/100 rounds 660 (4.1/min) rank mismatches 0
+02:47:40 compare target 62/100 rounds 671 (4.1/min) rank mismatches 0
+02:50:23 compare target 63/100 rounds 682 (4.1/min) rank mismatches 0
+02:53:04 compare target 64/100 rounds 693 (4.1/min) rank mismatches 0
+02:55:45 compare target 65/100 rounds 704 (4.1/min) rank mismatches 0
+02:58:26 compare target 66/100 rounds 715 (4.1/min) rank mismatches 0
+03:01:07 compare target 67/100 rounds 726 (4.1/min) rank mismatches 0
+03:03:48 compare target 68/100 rounds 737 (4.1/min) rank mismatches 0
+03:06:29 compare target 69/100 rounds 748 (4.1/min) rank mismatches 0
+03:09:11 compare target 70/100 rounds 759 (4.1/min) rank mismatches 0
+03:11:52 compare target 71/100 rounds 770 (4.1/min) rank mismatches 0
+03:14:33 compare target 72/100 rounds 781 (4.1/min) rank mismatches 0
+03:17:14 compare target 73/100 rounds 792 (4.1/min) rank mismatches 0
+03:19:55 compare target 74/100 rounds 803 (4.1/min) rank mismatches 0
+03:22:35 compare target 75/100 rounds 814 (4.1/min) rank mismatches 0
+03:25:15 compare target 76/100 rounds 825 (4.1/min) rank mismatches 0
+03:27:55 compare target 77/100 rounds 836 (4.1/min) rank mismatches 0
+03:30:35 compare target 78/100 rounds 847 (4.1/min) rank mismatches 0
+03:33:16 compare target 79/100 rounds 858 (4.1/min) rank mismatches 0
+03:35:57 compare target 80/100 rounds 869 (4.1/min) rank mismatches 0
+03:38:39 compare target 81/100 rounds 880 (4.1/min) rank mismatches 0
+03:41:19 compare target 82/100 rounds 891 (4.1/min) rank mismatches 0
+03:43:59 compare target 83/100 rounds 902 (4.1/min) rank mismatches 0
+03:46:39 compare target 84/100 rounds 913 (4.1/min) rank mismatches 0
+03:49:19 compare target 85/100 rounds 924 (4.1/min) rank mismatches 0
+03:51:59 compare target 86/100 rounds 935 (4.1/min) rank mismatches 0
+03:54:40 compare target 87/100 rounds 946 (4.1/min) rank mismatches 0
+03:57:22 compare target 88/100 rounds 957 (4.1/min) rank mismatches 0
+04:00:04 compare target 89/100 rounds 968 (4.1/min) rank mismatches 0
+04:02:44 compare target 90/100 rounds 979 (4.1/min) rank mismatches 0
+04:05:24 compare target 91/100 rounds 990 (4.1/min) rank mismatches 0
+04:08:05 compare target 92/100 rounds 1001 (4.1/min) rank mismatches 0
+04:10:45 compare target 93/100 rounds 1012 (4.1/min) rank mismatches 0
+04:13:26 compare target 94/100 rounds 1023 (4.1/min) rank mismatches 0
+04:16:07 compare target 95/100 rounds 1034 (4.1/min) rank mismatches 0
+04:18:48 compare target 96/100 rounds 1045 (4.1/min) rank mismatches 0
+04:21:28 compare target 97/100 rounds 1056 (4.1/min) rank mismatches 0
+04:24:08 compare target 98/100 rounds 1067 (4.1/min) rank mismatches 0
+04:26:48 compare target 99/100 rounds 1078 (4.1/min) rank mismatches 0
+04:29:29 compare target 100/100 rounds 1089 (4.1/min) rank mismatches 0
+2026-11-24 04:29:30 DONE compare exit=0 (124 = time cap)
+100 targets; target wins its group 37.7%, wrong photo wins 3.5%, winners per round 1.0
+             plugir H@10  76.0  80.0  86.0  87.0  89.0  90.0  92.0  92.0  92.0  92.0  93.0
+                    H@1   43.0  53.0  63.0  67.0  68.0  71.0  74.0  77.0  78.0  79.0  81.0
+ accept_first_top20 H@10  80.0  84.0  90.0  92.0  93.0  93.0  94.0  95.0  95.0  95.0  95.0
+                    H@1   47.0  59.0  64.0  71.0  73.0  74.0  77.0  80.0  82.0  82.0  82.0
+    compare_winners H@10  77.0  81.0  87.0  89.0  90.0  91.0  93.0  93.0  93.0  93.0  94.0
+                    H@1   36.0  46.0  54.0  60.0  62.0  64.0  69.0  72.0  72.0  73.0  74.0
+     compare_sorted H@10  67.0  79.0  83.0  89.0  91.0  92.0  93.0  93.0  94.0  94.0  95.0
+                    H@1   24.0  35.0  38.0  48.0  55.0  59.0  60.0  64.0  66.0  66.0  69.0
+             hybrid H@10  78.0  84.0  90.0  91.0  93.0  94.0  95.0  96.0  96.0  96.0  96.0
+                    H@1   33.0  48.0  54.0  60.0  66.0  69.0  70.0  74.0  74.0  75.0  78.0
+2026-11-24 04:29:33 SCORED compare exit=0
