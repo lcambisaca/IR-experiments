@@ -1,14 +1,22 @@
 # Results
 
+Saved outputs behind the report. Every analysis script reads these files on a CPU; see
+[RESULTS.md](../RESULTS.md) for the numbers and the command that produces each one.
+
 | Folder | Contents |
 |---|---|
-| [baseline/](baseline/) | Saved-query baseline on all 2,064 matched targets, 10 rounds: `caption_only`, `raw_dialogue` (caption + saved VisDial dialogue) and `supplied_plugir` (the PlugIR authors' saved queries). Recall@10 at round 10: 71.1 / 59.4 / 74.3. `final_metrics.csv`, `per_round.csv` and per-target ranks in `rank_comparison.csv`. |
-| [conversations/](conversations/) | Compact live conversations: PlugIR + Qwen on targets 31–150 and 151–250, end-to-end fact fusion on 151–250, and the answer-entropy agent on 31–149. |
-| [agent_v2_vlm_probe/](agent_v2_vlm_probe/) | Answer-entropy agent vs live PlugIR on 119 targets (with and without the caption mix); see its README. |
-| [fact_fusion/](fact_fusion/) | Post-hoc scoring of rewrite, caption mix and fact fusion; see [CAPTION_MIX_FACT_FUSION.md](../CAPTION_MIX_FACT_FUSION.md). |
-| [fact_fusion_confirm/](fact_fusion_confirm/) | Pre-registered protocols, frozen script hash, and the end-to-end comparison. |
-| [paraphrase/](paraphrase/) | Qwen3-4B paraphrases of every caption (5 each) and their round-0 ranks on all 2,064 targets. Reused by the rewrite-fusion study. |
-| [rewrite_fusion/](rewrite_fusion/) | Round-0 rewrite strategies (detail, refocus, decompose) and fusion rules on the 200-caption sample. |
-| [vision_rerank/](vision_rerank/) | BLIP top-30 shortlists, all Qwen2.5-VL-7B answers, and per-target ranks for the 47-target pilot. |
+| [conversations/](conversations/) | Live dialogues with the target's rank at every round. PlugIR with the BLIP-2 user (`plugir_qwen_targets_*`), the Qwen2.5-VL-7B user (`plugir_qwen_vl_user_targets_31_150`) and the 3B user (`plugir_qwen_qwenuser_*`), Debate (`debate_qwenuser_*`, 45 targets), Debate + fix (`debate_fix_qwenuser_*`, 80 targets), AES with the BLIP-2 user (`agent_v2_probe_vlm_*`) and fact fusion (`facts_e2e_*`). |
+| [agent_probe/](agent_probe/) | AES with the 3B user on targets 151–210: dialogues with every candidate question and predicted answer (`agent_probe_60.json`), the comparison with PlugIR (`interim_60.*`) and per-target ranks. |
+| [agent_v2_vlm_probe/](agent_v2_vlm_probe/) | AES vs PlugIR with the BLIP-2 user, 119 targets. |
+| [vlm_rerank/](vlm_rerank/) | Vision-judge outputs, one row per (target, round, image): Qwen 3B judge on the 3B-user dialogues (`rerank_3b_qwenuser*.jsonl.gz`, targets 151–310), Idefics3-8B on the same dialogues, the 3B judge on the 7B-user dialogues with and without the dialogue, on the BLIP-2-user dialogues (`rerank_3b.jsonl.gz`), and the target-vs-near-miss sanity sets. |
+| [rerank_analysis/](rerank_analysis/) | Judge accept rates, rerank depth and the negative-feedback test, for the 3B-user (160 targets) and BLIP-2-user dialogues. |
+| [arms/](arms/) | Debate and Debate + fix against PlugIR on shared targets, with per-target ranks. |
+| [figures/](figures/) | Hits@10 and Hits@1 by round for the reranking experiments, with the numbers behind each plot in JSON. |
+| [question_types/](question_types/) | Question and answer types for all 4,390 live rounds and the rank change for each type. |
+| [questions_to_find/](questions_to_find/) | Questions asked before the target first reaches the top 10. |
+| [vision_rerank/](vision_rerank/) | Round-0 pilot: BLIP top-30 shortlists, Qwen2.5-VL-7B answers and per-target ranks. |
+| [paraphrase/](paraphrase/), [rewrite_fusion/](rewrite_fusion/) | Caption rewrites and the fusion rules (Section 5.7). |
+| [baseline/](baseline/) | Saved-query baseline on all 2,064 targets: caption only, raw VisDial dialogue, and PlugIR's released queries. |
+| [fact_fusion/](fact_fusion/), [fact_fusion_confirm/](fact_fusion_confirm/) | Caption mix and fact fusion (not in the report); see [docs/CAPTION_MIX_FACT_FUSION.md](../docs/CAPTION_MIX_FACT_FUSION.md). |
 
-New runs write to `runs/` (git-ignored); copy only curated outputs here.
+New runs write to `runs/`, which git ignores.

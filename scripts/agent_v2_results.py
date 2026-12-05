@@ -22,7 +22,7 @@ from agentir.cache import load_cache, read_json
 from agentir.retrieval import BlipRetriever, ranks_for_targets
 
 # SETTINGS
-INPUT = "vm_results/final_pull/runs/live_upstream"  # Full copy of the VM runs (Nov 9).
+INPUT = "vm_results/final_pull/runs/live_upstream"  # Full copy of the VM runs.
 METHODS = {"plugir": ("0364674fdf0478954425", "355f786724fdc410f0f7"),
            "agent_v2": ("10db503e990c5e70feb9", "5064c43d1a55fc1d6877")}
 CAPTION_SHARE = 0.3

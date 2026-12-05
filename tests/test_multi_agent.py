@@ -748,10 +748,7 @@ def test_agent_answer_prompt_matches_plugir_description_plus_question(agent_case
 
 
 def test_short_answer_grounding_examples_reach_neutral_stages():
-    """Verify live prompts include the observed failure and its negative controls.
-
-    This is a prompt contract check, not proof of pretrained model judgement.
-    """
+    """Verify live prompts include the observed failure and its negative controls."""
     from agentir.multagent_experiment.agent_prompts import QA_GROUNDING_EXAMPLE
     for stage in ('critique', 'filter_batch'):
         prompt = messages_for(stage, 'full', {})[0]['content']

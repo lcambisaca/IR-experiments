@@ -243,9 +243,7 @@ class AnswerStore:
 
 
 def rerank(shortlist, scores):
-    """Order shortlist photos by vision score, highest first; ties keep BLIP's order.
-    A photo without a score (failed answer) gets the shortlist's mean score, so a failure
-    neither promotes nor buries it."""
+    """Order shortlist photos by vision score, highest first; ties keep BLIP's order."""
     known = [s for s in scores.values() if s is not None]
     neutral = statistics.mean(known) if known else 0
     position = {image: i for i, image in enumerate(shortlist)}
@@ -254,9 +252,7 @@ def rerank(shortlist, scores):
 
 
 def split_rerank(shortlist, scores, threshold=None):
-    """Rule 2: "yes" photos (score >= threshold) first, then the rest, each group in BLIP's order.
-    The vision model only demotes photos it rejects; it never reorders photos it accepts.
-    A photo without a score (failed answer) stays in the "yes" group, i.e. keeps its BLIP place."""
+    """Rule 2: "yes" photos (score >= threshold) first, then the rest, each group in BLIP's order."""
     threshold = YES_THRESHOLD if threshold is None else threshold
     rejected = {image for image in shortlist if scores.get(image) is not None and scores[image] < threshold}
     return [i for i in shortlist if i not in rejected] + [i for i in shortlist if i in rejected]

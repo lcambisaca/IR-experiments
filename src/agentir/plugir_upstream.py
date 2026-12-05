@@ -23,10 +23,7 @@ VENDOR = Path(__file__).resolve().parents[2] / "third_party" / "PlugIR" # Path t
 
 
 class UpstreamExecutionStop(BaseException):
-    """Stop on a local runtime error instead of entering upstream's network retry loops.
-    Original helpers catch Exception, so this control signal deliberately derives
-    from BaseException. Our outer orchestrator still saves progress and cleans up.
-    """
+    """Stop on a local runtime error instead of entering upstream's network retry loops."""
 
 
 def verified_source(name, *, folder=None):
@@ -45,10 +42,7 @@ def ast_fingerprint(node):
 
 
 def generator_parts(*, folder=None):
-    """Extract unchanged definitions and the original target loop without executing CLI/setup.
-    Return AST nodes for compilation and independent parity tests; the source hash
-    is checked first, so extraction cannot silently target a different revision.
-    """
+    """Extract unchanged definitions and the original target loop without executing CLI/setup."""
     source, path = verified_source("generate_dialog.py", folder=folder) 
     # Here source is read and verified against the expected SHA256 hash. And returns the source code as a string and the path to the file.
     tree = ast.parse(source) # This parses the source code into an AST (Abstract Syntax Tree) representation.
@@ -61,10 +55,7 @@ def generator_parts(*, folder=None):
 
 
 def adapted_loop(original):
-    """Add only four declared orchestration edits to a copy of the original target loop.
-    Map the JPEG path, restore a completed prefix, bound/resume the round range,
-    and add begin/end hooks. The body between hooks remains the authors' code.
-    """
+    """Add only four declared orchestration edits to a copy of the original target loop."""
     loop = copy.deepcopy(original)
     paths = [node for node in loop.body if isinstance(node, ast.Assign)
              and any(isinstance(t, ast.Name) and t.id == "img_path" for t in node.targets)]
@@ -96,11 +87,7 @@ def adapted_loop(original):
 
 
 def load_generator(namespace):
-    """Install original functions/classes in an injected runtime and compile the adapted loop.
-    Every definition AST is compiled unchanged, including examples, temperatures,
-    question parsing, filtering quirks, min-KL selection and paraphrase fallback.
-    Return the original answer function, compiled loop and a provenance audit.
-    """
+    """Install original functions/classes in an injected runtime and compile the adapted loop."""
     definitions, original_loop, path = generator_parts()
     module = ast.Module(body=copy.deepcopy(definitions), type_ignores=[])
     exec(compile(ast.fix_missing_locations(module), str(path), "exec"), namespace)
@@ -122,10 +109,7 @@ class DeviceProcessor:
         self.processor, self.device, self.dtype = processor, device, dtype
 
     def __call__(self, *args, **kwargs):
-        """Apply exactly the supplied preprocessing options, then transfer the resulting tensors.
-        Do not add truncation to upstream generation. BatchFeature.to casts floating
-        pixels only, keeping tokenizer IDs integer when dtype is specified.
-        """
+        """Apply exactly the supplied preprocessing options, then transfer the resulting tensors."""
         batch = self.processor(*args, **kwargs)
         return batch.to(self.device) if self.dtype is None else batch.to(self.device, self.dtype)
 
@@ -135,10 +119,7 @@ class DeviceProcessor:
 
 
 def bind_original_text_encoder(namespace, retriever):
-    """Use PlugIR's original BLIP feature method on the already-loaded identical HF model.
-    This reuses weights without implementing a second encoder or re-encoding images.
-    DeviceProcessor fixes input placement; all original text options remain intact.
-    """
+    """Use PlugIR's original BLIP feature method on the already-loaded identical HF model."""
     method = namespace["BlipForRetrieval"].get_text_features
 
     def get_text_features(*args, **kwargs):
@@ -169,10 +150,7 @@ def metric_code():
 
 
 def upstream_metrics(ranks, ks):
-    """Measure one-based [state, example] ranks with the original zero-based metric code.
-    Only convert indexing/layout. BRI is undefined for one state (upstream's
-    division by zero); retain the evaluator's explicit None for that extension.
-    """
+    """Measure one-based [state, example] ranks with the original zero-based metric code."""
     definitions, bri_block = metric_code()
     zero_based = ranks.long().cpu() - 1
     namespace = {"torch": torch, "args": SimpleNamespace(num_rounds=len(ranks)),

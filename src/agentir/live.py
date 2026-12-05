@@ -19,15 +19,13 @@ from torch.nn.functional import normalize
 
 from .cache import digest, read_json
 from .retrieval import ranks_for_targets
+from .retrieval_selector import ARMS as RETRIEVAL_ARMS, WRITES
 from .plugir_upstream import bind_original_text_encoder, load_generator, provenance
 
 
 @dataclass(frozen=True)
 class LiveSettings:
-    """Original CLI arguments; defaults match the authors' supplied q_n_5 file.
-    These are not training settings. Ten clusters and three filter attempts are
-    constants inside upstream code, so we do not introduce replacement options.
-    """
+    """Original CLI arguments; defaults match the authors' supplied q_n_5 file."""
     seed: int = 1021
     q_n: int = 5
     recall_hitting: int = 10
@@ -38,10 +36,7 @@ class LiveSettings:
     select: bool = True
 
     def validate(self, pool_size, n_states=11):
-        """Reject settings that would make the unchanged source index an empty pool.
-        Upstream's non-referring branch indexes nonexistent completions when q_n
-        exceeds one; reject that combination rather than silently patch its logic.
-        """
+        """Reject settings that would make the unchanged source index an empty pool."""
         if type(n_states) is not int or not 1 <= n_states <= 11:
             raise ValueError('Use 1..11 states: caption plus up to ten interactions.')
         if any(type(n) is not int or n < 1 for n in (self.q_n, self.recall_hitting, self.threshold_low)):
@@ -92,10 +87,7 @@ def load_candidate_captions(path, image_paths):
 
 
 def resolve_target_image(root, name, *, archive=None, download=False):
-    """Find one target JPEG, optionally restore only it from a tar or fetch it from COCO.
-    Never extract/download all images. Validate the filename and image before
-    saving bytes under IMAGE_ROOT; downloads contain no model or API credentials.
-    """
+    """Find one target JPEG, optionally restore only it from a tar or fetch it from COCO."""
     from io import BytesIO
     from PIL import Image
     relative = PurePosixPath(name)
@@ -137,10 +129,7 @@ def resolve_target_image(root, name, *, archive=None, download=False):
 
 
 def generated_query_method(conversations, *, raw=False):
-    """Wrap completed live queries for the existing side-by-side evaluation interface.
-    The callback ignores saved human dialogue and returns only this method's
-    generated text at that state. Raw=True is a same-conversation diagnostic.
-    """
+    """Wrap completed live queries for the existing side-by-side evaluation interface."""
     def method(context, retriever):
         """Select the pre-generated live state, without passing target labels to a model."""
         return conversations[context.example_index]["states"][context.round_index]["raw_query" if raw else "query"]
@@ -148,10 +137,7 @@ def generated_query_method(conversations, *, raw=False):
 
 
 def capture_rng():
-    """Store Torch CPU/CUDA random states as JSON so KMeans can resume exactly.
-    Qwen isolates its own sampling RNG. The original clustering library consumes
-    Torch randomness, so completed-round checkpoints must include this state.
-    """
+    """Store Torch CPU/CUDA random states as JSON so KMeans can resume exactly."""
     return {"cpu": torch.get_rng_state().tolist(),
             "cuda": [state.tolist() for state in torch.cuda.get_rng_state_all()] if torch.cuda.is_available() else []}
 
@@ -173,12 +159,8 @@ def unchanged_progress(items):
 def generate_live_dialogue(retriever, *, initial_caption, target_id, image_path, captions,
                            questioner, answerer, settings, n_states, checkpoint_path, run_identity,
                            _kmeans=None, search="rewrite", selection="plugir_kl", vlm=None, image_root=None,
-                           stop_at_rank=None):
-    """Execute/resume the authors' loop using our selected cache and local transports.
-    Only the initial caption enters the dialogue. BLIP-2 alone sees target pixels;
-    target ranks are measured after a round and never influence question choice.
-    _kmeans is a test-double seam; normal runs always use fast-pytorch-kmeans.
-    """
+                           stop_at_rank=None, writer_model=None):
+    """Execute/resume the authors' loop using our selected cache and local transports."""
     import time
     settings.validate(len(retriever.cache.paths), n_states)
     if _kmeans is None:
@@ -195,7 +177,7 @@ def generate_live_dialogue(retriever, *, initial_caption, target_id, image_path,
         raise ValueError('search must be "rewrite" (original PlugIR) or "facts" (end-to-end fact fusion).')
     if search == "facts":  # FACTS: the default keeps the original identity unchanged.
         identity["search"] = "facts_only"
-    if selection != "plugir_kl":  # AGENT: the default keeps the original identity unchanged.
+    if selection != "plugir_kl":  # The default keeps the original identity unchanged.
         identity["selection"] = selection
     case_id = signature(identity)
     path = Path(checkpoint_path)
@@ -213,14 +195,70 @@ def generate_live_dialogue(retriever, *, initial_caption, target_id, image_path,
                  "dial_new": [], "dial_new_recon": []}
     original_answer, loop_code, audit = load_generator(namespace)
     bind_original_text_encoder(namespace, retriever)
-    if selection != "plugir_kl":  # AGENT: swap only the question-selection step (probe_agent.py).
+    if selection == "probe_vlm":  # Swap only the question-selection step (probe_agent.py).
         from .probe_agent import make_selector
         resolve = lambda name: resolve_target_image(image_root, name, download=True)
         namespace["select_question"] = make_selector(selection, namespace, questioner, vlm, resolve)
     facts = []  # Confirmed facts so far (FACTS search only); restored from the checkpoint on resume.
     if search == "facts":  # Every search of the description inside the loop now uses the fact-fusion vector.
         from .facts_e2e import install
-        extract_fact, rewrite_features = install(namespace, questioner, initial_caption, facts)
+        extract_fact, rewrite_features, facts_vector = install(namespace, questioner, initial_caption, facts)
+    simulated_queries = {}  # (round, query) -> scores over the collection; only reused within one round.
+
+    def simulate(question, answer):
+        """The scores the next search would give if `answer` were the user's answer."""
+        before = (list(namespace["dial_gen"]), namespace["caption_recon"], list(namespace["captions_recon"]), list(facts))
+        rng = torch.get_rng_state()
+        scalars = {k: v for k, v in vars(questioner).items() if isinstance(v, (bool, int, float, str))}
+        start = len(questioner.records)
+        for key in [key for key in simulated_queries if key[0] != namespace["rnd"]]:
+            del simulated_queries[key]
+        try:
+            with torch.random.fork_rng(devices=devices):
+                if hasattr(questioner, "begin_round"):
+                    questioner.begin_round(-1, case_id)  # Own slots; the real round's slots stay as they were.
+                if search == "facts":
+                    fact = extract_fact(question, answer, keep=False)  # NONE or negated: query unchanged.
+                    details, key = {"fact": fact}, (namespace["rnd"], "facts", fact)
+                    vector = lambda: facts_vector(fact) if fact else facts_vector()
+                else:
+                    text = namespace["reconstruct_dialog"](list(namespace["dial_gen"]) + [question + " " + answer])
+                    if text == namespace["captions_recon"][-1]:
+                        text = namespace["paraphrase"](text)
+                    details, key = {"query": text}, (namespace["rnd"], "rewrite", text)
+                    vector = lambda: normalize(namespace["get_text_features"](text), dim=-1)
+                details["new_search"] = key not in simulated_queries
+                if details["new_search"]:
+                    simulated_queries[key] = (vector() @ retriever.images.T).reshape(-1)
+        finally:
+            calls = questioner.records[start:]
+            del questioner.records[start:]
+            for name, value in scalars.items():
+                setattr(questioner, name, value)
+        details.update(llm_calls=len(calls), llm_new=sum(not call.get("reused", False) for call in calls))
+        after = (list(namespace["dial_gen"]), namespace["caption_recon"], list(namespace["captions_recon"]), list(facts))
+        if after != before or not torch.equal(torch.get_rng_state(), rng):
+            raise AssertionError("A simulated answer changed the real conversation state.")
+        return simulated_queries[key], details
+
+    if selection in RETRIEVAL_ARMS:  # AGENT (evaluation only): sampling and scoring arms, retrieval_selector.py.
+        from . import retrieval_selector as lab
+        cluster_record = {}
+        if lab.ARMS[selection][0] == "clusters" or selection in WRITES:
+            namespace["get_related_captions"] = lab.recording_related_captions(namespace, cluster_record)
+        resolve = lambda name: resolve_target_image(image_root, name, download=True)
+        writer = None
+        if selection in WRITES:  # Vision-written candidate questions (question_writer.py).
+            from .question_writer import make_writer
+            writer = make_writer(writer_model, questioner=questioner, resolve_image=resolve,
+                search_space=retriever.cache.paths, cluster_record=cluster_record, caption=initial_caption,
+                dialogue=lambda: list(namespace["dial_gen"]),
+                asked=lambda: [s["question"] for s in state["states"][1:]])
+        namespace["select_question"] = lab.make_selector(
+            selection, plugir_select=namespace["select_question"], search_space=retriever.cache.paths,
+            questioner=questioner, vlm=vlm, resolve_image=resolve, simulate=simulate,
+            cluster_record=cluster_record, log=lambda entry: namespace.__setitem__("selection_log", entry),
+            writer=writer)
 
     def observed_rank(text):
         """Log rank with the original generation encoder; this value never enters its loop."""
@@ -265,7 +303,7 @@ def generate_live_dialogue(retriever, *, initial_caption, target_id, image_path,
                 state["facts"], state["states"][0]["rewrite_only_rank"] = [], rewrite_rank(initial_caption)
             save_json(path, state)
         facts[:] = state.get("facts", [])
-        call_start = 0
+        call_start, round_started = 0, time.perf_counter()
 
         def restore_round_state():
             """Replace the source's initial state with the last completed prefix on resume."""
@@ -277,8 +315,8 @@ def generate_live_dialogue(retriever, *, initial_caption, target_id, image_path,
 
         def begin_round(rnd):
             """Reset per-round completion slots; replaying an interrupted round reuses calls."""
-            nonlocal call_start
-            call_start = len(questioner.records)
+            nonlocal call_start, round_started
+            call_start, round_started = len(questioner.records), time.perf_counter()
             questioner.begin_round(rnd, case_id)
 
         def checkpoint_round():
@@ -292,8 +330,9 @@ def generate_live_dialogue(retriever, *, initial_caption, target_id, image_path,
                       "candidate_caption_prompt": namespace["prompt_fake"],
                       "target_rank": observed_rank(namespace["caption_recon"]),
                       "llm_calls": questioner.records[call_start:]}
-            if selection != "plugir_kl":  # AGENT: every candidate question, its photo answers and entropy.
+            if selection != "plugir_kl":  # Every candidate question, its photo answers and entropy.
                 record["selection"] = namespace.pop("selection_log", None)
+                record["seconds"] = time.perf_counter() - round_started  # Includes cached replays on resume.
             if search == "facts":  # target_rank above is the fact-fusion search the loop itself used.
                 record.update(fact=fact, facts=list(facts), rewrite_only_rank=rewrite_rank(namespace["caption_recon"]))
                 state["facts"] = list(facts)
@@ -336,11 +375,7 @@ def prepare_live_experiment(root, retriever, pairs, *, n_states, settings, devic
                             candidate_captions="assets/protocol/visdial_captions.json",
                             image_root="data/images", image_archive=None, download_missing=True,
                             max_input_tokens=4096, search="rewrite", selection="plugir_kl", answerer="blip2"):
-    """Generate original-loop Qwen conversations, then enter the common evaluation.
-    Reuse the existing image cache and target selection. Save source/model identity,
-    original prompts/responses and each completed round. No saved human answers or
-    supplied reformulations are given to live generation.
-    """
+    """Generate original-loop Qwen conversations, then enter the common evaluation."""
     import importlib.metadata
     import importlib.util
     import platform
@@ -349,8 +384,8 @@ def prepare_live_experiment(root, retriever, pairs, *, n_states, settings, devic
 
     require_cuda(device)
     from .probe_agent import SELECTIONS
-    if selection not in SELECTIONS:
-        raise ValueError(f"SELECTION must be one of {SELECTIONS}.")
+    if selection not in SELECTIONS + tuple(RETRIEVAL_ARMS):
+        raise ValueError(f"SELECTION must be one of {SELECTIONS + tuple(RETRIEVAL_ARMS)}.")
     if any(importlib.util.find_spec(name) is None for name in ("accelerate", "sentencepiece", "fast_pytorch_kmeans", "psutil")):
         raise RuntimeError('Install live extras in the GPU environment: python -m pip install -e ".[live,test]"')
     if type(max_input_tokens) is not int or max_input_tokens < 1:
@@ -379,10 +414,16 @@ def prepare_live_experiment(root, retriever, pairs, *, n_states, settings, devic
     if search == "facts":
         identity["search"] = "facts_only"
         identity["source_sha256"]["src/agentir/facts_e2e.py"] = digest(root / "src/agentir/facts_e2e.py")
-    if selection != "plugir_kl":  # AGENT: only agent runs depend on the agent's code.
+    if selection != "plugir_kl":  # Only agent runs depend on the agent's code.
         from .live_models import VLM_ID, VLM_MAX_PIXELS
         identity["selection"] = selection
         identity["source_sha256"]["src/agentir/probe_agent.py"] = digest(root / "src/agentir/probe_agent.py")
+        if selection in RETRIEVAL_ARMS:
+            identity["source_sha256"]["src/agentir/retrieval_selector.py"] = digest(root / "src/agentir/retrieval_selector.py")
+        if selection in WRITES:
+            from .question_writer import WRITER_ID, WRITER_MAX_PIXELS
+            identity["source_sha256"]["src/agentir/question_writer.py"] = digest(root / "src/agentir/question_writer.py")
+            identity["question_writer"] = [WRITER_ID, WRITER_MAX_PIXELS]
         identity["agent_vlm"] = [VLM_ID, VLM_MAX_PIXELS]
     folder = root / "runs" / "live_upstream" / signature(identity)[:20]
     save_json(folder / "identity.json", identity)
@@ -395,9 +436,13 @@ def prepare_live_experiment(root, retriever, pairs, *, n_states, settings, devic
     else:
         raise ValueError("answerer must be blip2 or qwen_vl")
     vlm = None
-    if selection == "probe_vlm":
+    if selection != "plugir_kl":
         from .live_models import VisionAnswerer
         vlm = VisionAnswerer(folder / "vlm_calls", device=device, offline=offline)
+    writer_model = None
+    if selection in WRITES:
+        from .question_writer import VisionWriter
+        writer_model = VisionWriter(folder / "writer_calls", vlm)
     conversations = []
     path_to_id = {name: i for i, name in enumerate(retriever.cache.paths)}
     print(f"Original PlugIR + Qwen: {len(pairs)} target(s), {n_states} states. Checkpoints: {folder}", flush=True)
@@ -408,12 +453,14 @@ def prepare_live_experiment(root, retriever, pairs, *, n_states, settings, devic
                 questioner=questioner, answerer=answerer, settings=settings, n_states=n_states,
                 checkpoint_path=folder / "dialogues" / (signature(raw["img"]) + ".json"),
                 run_identity=signature(identity), search=search,
-                selection=selection, vlm=vlm, image_root=root / image_root))
+                selection=selection, vlm=vlm, image_root=root / image_root, writer_model=writer_model))
     finally:
         questioner.park()
         answerer.park()
         if vlm is not None:
             vlm.park()
+        if writer_model is not None:
+            writer_model.park()
     return PreparedExperiment(
         methods={("live_plugir_qwen" if selection == "plugir_kl" else f"live_{selection}_qwen")
                  + ("_facts_e2e" if search == "facts" else ""): generated_query_method(conversations),
