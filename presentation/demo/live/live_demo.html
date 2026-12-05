@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentIR Live</title>
+<style>
+:root { --ink:#0E1520; --panel:#18232F; --line:#2C3A4A; --light:#ECF1F5; --soft:#A9B8C7; --orange:#F29A3E; --blue:#64B0F2; --good:#7BD389; }
+* { box-sizing:border-box; margin:0 }
+body { background:var(--ink); color:var(--light); font:18px/1.35 -apple-system, "Inter", "Segoe UI", sans-serif; padding:20px 28px; }
+header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:18px }
+h1 { font-size:26px; font-weight:700; letter-spacing:-.5px; margin-right:12px }
+h1 span { color:var(--orange) }
+button { font:inherit; font-weight:600; border:2px solid var(--line); background:var(--panel); color:var(--light); padding:8px 16px; border-radius:10px; cursor:pointer }
+button:hover { border-color:var(--soft) }
+button.primary { background:var(--orange); color:var(--ink); border-color:var(--orange) }
+button:disabled { opacity:.45; cursor:default }
+.pill { font:600 14px ui-monospace, Menlo, monospace; padding:4px 10px; border-radius:99px; background:var(--line); color:var(--soft) }
+.grid { display:grid; grid-template-columns:380px 1fr 360px; gap:22px; align-items:start }
+.card { background:var(--panel); border:2px solid var(--line); border-radius:16px; padding:18px }
+.label { font:600 13px ui-monospace, Menlo, monospace; letter-spacing:2px; text-transform:uppercase; color:var(--orange); margin-bottom:10px }
+#target img { width:100%; border-radius:12px; border:4px solid var(--orange); display:block }
+#target.hidden img { filter:blur(28px) brightness(.5) }
+.caption { font-size:20px; margin-top:12px }
+.query { font-size:17px; color:var(--soft); margin-top:8px }
+#rankbox { text-align:center }
+#rank { font-size:150px; font-weight:800; line-height:1; letter-spacing:-4px; transition:color .4s }
+#rank.up { color:var(--good) } #rank.down { color:#F07A6A }
+#delta { font:600 22px ui-monospace, Menlo, monospace; color:var(--soft); min-height:30px }
+#ladder { width:100%; height:150px; margin-top:8px }
+#question { font-size:34px; font-weight:700; line-height:1.2; min-height:84px; margin:6px 0 14px }
+#answerrow { display:flex; gap:10px }
+#answer { flex:1; font:inherit; font-size:24px; padding:10px 14px; border-radius:10px; border:2px solid var(--line); background:var(--ink); color:var(--light) }
+#strip { display:grid; grid-template-columns:repeat(10, 1fr); gap:8px; margin-top:18px }
+#strip figure { position:relative; margin:0 }
+#strip img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; border:3px solid transparent }
+#strip img.hit { border-color:var(--orange) }
+#strip figcaption { position:absolute; left:6px; top:4px; font:700 13px ui-monospace, Menlo, monospace; background:#0E1520cc; padding:1px 6px; border-radius:6px }
+details { margin-top:12px } summary { cursor:pointer; color:var(--soft); font-weight:600 }
+ol, ul { padding-left:20px; margin-top:8px; color:var(--soft); font-size:15px }
+li.chosen { color:var(--orange); font-weight:700 } li.dropped { text-decoration:line-through; opacity:.6 }
+#log { font-size:15px; color:var(--soft); margin-top:10px }
+#log p { margin-top:6px }
+#status { font:600 14px ui-monospace, Menlo, monospace; color:var(--soft) }
+#err { color:#F07A6A; font-weight:600 }
+</style>
+</head>
+<body>
+<header>
+<h1>AgentIR <span>live</span></h1>
+<span id="presets"></span>
+<label class="pill"><input type="checkbox" id="replay"> replay saved run</label>
+<button id="hide">hide target</button>
+<button id="warm">warm up Qwen</button>
+<span id="status">BLIP ready · 50,000 photos</span>
+<span id="err"></span>
+</header>
+<div class="grid">
+<div class="card" id="target">
+<div class="label">Target · audience only</div>
+<img id="timg" alt="target photo">
+<div class="caption" id="caption">Pick a target above.</div>
+<div class="query" id="query"></div>
+</div>
+<div>
+<div class="card">
+<div class="label">The system asks</div>
+<div id="question">…</div>
+<div id="answerrow"><input id="answer" placeholder="audience answer, then Enter" autocomplete="off"><button class="primary" id="ask">Ask a question</button></div>
+<details id="why"><summary>What the questioner saw, and why this question</summary><div id="whybody"></div></details>
+</div>
+<div id="strip"></div>
+</div>
+<div class="card" id="rankbox">
+<div class="label">Target rank of 50,000</div>
+<div id="rank">–</div>
+<div id="delta"></div>
+<svg id="ladder" viewBox="0 0 320 150" preserveAspectRatio="none"></svg>
+<div id="log"></div>
+</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let cur = null, last = null, busy = false;
+const img = (p, s=300) => `/img?p=${encodeURIComponent(p)}&s=${s}`;
+async function post(url, body={}) {
+  $("err").textContent = "";
+  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json(); if (!r.ok) { $("err").textContent = j.error + " · try replay mode"; throw j; } return j;
+}
+function setBusy(b, msg) { busy = b; $("ask").disabled = b; $("status").textContent = msg || ""; }
+function showRank(r, hist) {
+  const el = $("rank"); el.textContent = "#" + r;
+  el.className = last == null ? "" : (r < last ? "up" : r > last ? "down" : "");
+  $("delta").textContent = last == null ? "caption only" : (r < last ? `▲ up ${last - r} places` : r > last ? `▼ down ${r - last} places` : "no change");
+  last = r; drawLadder(hist);
+}
+function drawLadder(h) {
+  const W = 320, H = 150, n = Math.max(h.length, 6), y = r => 10 + (Math.log10(r) / Math.log10(50000)) * (H - 20);
+  let s = `<line x1="0" y1="${y(10)}" x2="${W}" y2="${y(10)}" stroke="#F29A3E" stroke-dasharray="6 6" stroke-width="2"/>`;
+  const pts = h.map((d, i) => `${(i / (n - 1)) * (W - 20) + 10},${y(d.rank)}`).join(" ");
+  s += `<polyline points="${pts}" fill="none" stroke="#64B0F2" stroke-width="4"/>`;
+  h.forEach((d, i) => s += `<circle cx="${(i / (n - 1)) * (W - 20) + 10}" cy="${y(d.rank)}" r="6" fill="${d.rank <= 10 ? '#F29A3E' : '#64B0F2'}"/>`);
+  $("ladder").innerHTML = s;
+}
+function showStrip(paths) {
+  $("strip").innerHTML = paths.map((p, i) => `<figure><img src="${img(p, 220)}" class="${p === cur.target ? 'hit' : ''}" alt="result ${i + 1}"><figcaption>#${i + 1}</figcaption></figure>`).join("");
+}
+async function start(t) {
+  if (busy) return; last = null; $("log").innerHTML = ""; $("question").textContent = "…"; $("whybody").innerHTML = "";
+  const mode = $("replay").checked ? "replay" : "live";
+  cur = await post("/api/start", {target:t, mode});
+  $("timg").src = img(t, 700); $("caption").textContent = "“" + cur.caption + "”"; $("query").textContent = "";
+  showRank(cur.rank, cur.history); showStrip(cur.top10);
+  $("status").textContent = mode === "replay" ? "replay: saved live run" : "live";
+}
+async function ask() {
+  if (!cur || busy) return; setBusy(true, "Qwen3-4B is thinking …");
+  try {
+    const q = await post("/api/ask"); $("question").textContent = q.question;
+    if (q.replay_answer) $("answer").value = q.replay_answer;
+    let w = "";
+    if (q.context.length) w += `<p><b>10 candidate captions (the questioner never sees photos):</b></p><ol start="0">${q.context.map(c => `<li>${c}</li>`).join("")}</ol>`;
+    if (q.candidates.length) w += `<p style="margin-top:10px"><b>Candidate questions → filter → KL (lowest wins):</b></p><ul>${q.candidates.map(c => `<li class="${c.chosen ? 'chosen' : c.kept ? '' : 'dropped'}">${c.q} · filter: ${c.filter} · KL ${c.kl}</li>`).join("")}</ul><p>${q.seconds}s</p>`;
+    $("whybody").innerHTML = w || "<p>Replay: the question the live run asked.</p>";
+    $("answer").focus(); setBusy(false, "waiting for the audience");
+  } catch (e) { setBusy(false, ""); }
+}
+async function answer() {
+  if (!cur || busy) return; const a = $("answer").value.trim(); if (!a && !$("replay").checked) return;
+  setBusy(true, "rewriting the search …");
+  try {
+    const r = await post("/api/answer", {answer:a});
+    $("answer").value = ""; $("query").textContent = "search text: " + r.rewrite;
+    showRank(r.rank, r.history); showStrip(r.top10);
+    $("log").innerHTML = `<p><b>R${r.history.length - 1}</b> ${r.question} → <i>${r.answer}</i> · #${r.rank}</p>` + $("log").innerHTML;
+    setBusy(false, "ask the next question");
+  } catch (e) { setBusy(false, ""); }
+}
+$("ask").onclick = ask;
+$("answer").addEventListener("keydown", e => { if (e.key === "Enter") answer(); });
+$("hide").onclick = () => $("target").classList.toggle("hidden");
+$("warm").onclick = async () => { setBusy(true, "loading Qwen3-4B (~15 s) …"); try { await post("/api/warm"); setBusy(false, "Qwen ready"); } catch (e) { setBusy(false, ""); } };
+fetch("/api/presets").then(r => r.json()).then(ps => {
+  $("presets").innerHTML = ps.map((p, i) => `<button data-t="${p.target}" title="${p.caption}">Target ${i + 1}</button>`).join(" ");
+  document.querySelectorAll("#presets button").forEach(b => b.onclick = () => start(b.dataset.t));
+});
+</script>
+</body>
+</html>

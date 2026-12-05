@@ -1,0 +1,250 @@
+{
+ "n": 80,
+ "targets": [
+  "unlabeled2017/000000429596.jpg",
+  "unlabeled2017/000000108252.jpg",
+  "unlabeled2017/000000364869.jpg",
+  "unlabeled2017/000000531736.jpg",
+  "unlabeled2017/000000349449.jpg",
+  "unlabeled2017/000000390715.jpg",
+  "unlabeled2017/000000268116.jpg",
+  "unlabeled2017/000000517330.jpg",
+  "unlabeled2017/000000335252.jpg",
+  "unlabeled2017/000000459587.jpg",
+  "unlabeled2017/000000405009.jpg",
+  "unlabeled2017/000000394073.jpg",
+  "unlabeled2017/000000295004.jpg",
+  "unlabeled2017/000000398210.jpg",
+  "unlabeled2017/000000192134.jpg",
+  "unlabeled2017/000000485718.jpg",
+  "unlabeled2017/000000073708.jpg",
+  "unlabeled2017/000000120870.jpg",
+  "unlabeled2017/000000434902.jpg",
+  "unlabeled2017/000000489061.jpg",
+  "unlabeled2017/000000413484.jpg",
+  "unlabeled2017/000000486531.jpg",
+  "unlabeled2017/000000284151.jpg",
+  "unlabeled2017/000000369360.jpg",
+  "unlabeled2017/000000495362.jpg",
+  "unlabeled2017/000000095221.jpg",
+  "unlabeled2017/000000538790.jpg",
+  "unlabeled2017/000000057413.jpg",
+  "unlabeled2017/000000156344.jpg",
+  "unlabeled2017/000000265947.jpg",
+  "unlabeled2017/000000365058.jpg",
+  "unlabeled2017/000000417136.jpg",
+  "unlabeled2017/000000219444.jpg",
+  "unlabeled2017/000000575557.jpg",
+  "unlabeled2017/000000195576.jpg",
+  "unlabeled2017/000000112526.jpg",
+  "unlabeled2017/000000549022.jpg",
+  "unlabeled2017/000000440591.jpg",
+  "unlabeled2017/000000469746.jpg",
+  "unlabeled2017/000000135880.jpg",
+  "unlabeled2017/000000330397.jpg",
+  "unlabeled2017/000000382166.jpg",
+  "unlabeled2017/000000580098.jpg",
+  "unlabeled2017/000000521010.jpg",
+  "unlabeled2017/000000101666.jpg",
+  "unlabeled2017/000000580183.jpg",
+  "unlabeled2017/000000163834.jpg",
+  "unlabeled2017/000000496330.jpg",
+  "unlabeled2017/000000097524.jpg",
+  "unlabeled2017/000000260777.jpg",
+  "unlabeled2017/000000451161.jpg",
+  "unlabeled2017/000000508600.jpg",
+  "unlabeled2017/000000287626.jpg",
+  "unlabeled2017/000000261904.jpg",
+  "unlabeled2017/000000031059.jpg",
+  "unlabeled2017/000000201002.jpg",
+  "unlabeled2017/000000283635.jpg",
+  "unlabeled2017/000000291751.jpg",
+  "unlabeled2017/000000442897.jpg",
+  "unlabeled2017/000000477364.jpg",
+  "unlabeled2017/000000111013.jpg",
+  "unlabeled2017/000000059153.jpg",
+  "unlabeled2017/000000128889.jpg",
+  "unlabeled2017/000000186861.jpg",
+  "unlabeled2017/000000376140.jpg",
+  "unlabeled2017/000000094522.jpg",
+  "unlabeled2017/000000257366.jpg",
+  "unlabeled2017/000000525402.jpg",
+  "unlabeled2017/000000060703.jpg",
+  "unlabeled2017/000000425477.jpg",
+  "unlabeled2017/000000190925.jpg",
+  "unlabeled2017/000000301085.jpg",
+  "unlabeled2017/000000280939.jpg",
+  "unlabeled2017/000000475748.jpg",
+  "unlabeled2017/000000119524.jpg",
+  "unlabeled2017/000000196814.jpg",
+  "unlabeled2017/000000412123.jpg",
+  "unlabeled2017/000000486281.jpg",
+  "unlabeled2017/000000420058.jpg",
+  "unlabeled2017/000000205835.jpg"
+ ],
+ "round0_mismatch": {
+  "PlugIR + Qwen": [],
+  "Debate + fix": []
+ },
+ "arms": {
+  "PlugIR + Qwen": {
+   "hits@10": [
+    76.2,
+    80.0,
+    86.2,
+    87.5,
+    90.0,
+    91.2,
+    93.8,
+    93.8,
+    93.8,
+    93.8,
+    95.0
+   ],
+   "hits@1": [
+    40.0,
+    52.5,
+    62.5,
+    67.5,
+    68.8,
+    71.2,
+    73.8,
+    76.2,
+    77.5,
+    78.8,
+    81.2
+   ],
+   "recall@10": [
+    76.2,
+    76.2,
+    80.0,
+    86.2,
+    85.0,
+    87.5,
+    87.5,
+    87.5,
+    87.5,
+    88.8,
+    88.8
+   ],
+   "mean_first_hit_round": 1.1875,
+   "mean_BRI": 0.8973718312080136,
+   "repeated_question_rate": 0.11125,
+   "no_question_rate": 0.0,
+   "paired_hits@10_vs_plugir": null,
+   "paired_hits@1_vs_plugir": null
+  },
+  "Debate + fix": {
+   "hits@10": [
+    76.2,
+    81.2,
+    82.5,
+    87.5,
+    87.5,
+    87.5,
+    87.5,
+    88.8,
+    88.8,
+    88.8,
+    88.8
+   ],
+   "hits@1": [
+    40.0,
+    42.5,
+    45.0,
+    50.0,
+    55.0,
+    56.2,
+    56.2,
+    56.2,
+    57.5,
+    61.2,
+    62.5
+   ],
+   "recall@10": [
+    76.2,
+    75.0,
+    80.0,
+    80.0,
+    72.5,
+    72.5,
+    67.5,
+    72.5,
+    70.0,
+    68.8,
+    67.5
+   ],
+   "mean_first_hit_round": 1.55,
+   "mean_BRI": 1.3335207352576297,
+   "repeated_question_rate": 0.0,
+   "no_question_rate": 0.08250000000000002,
+   "paired_hits@10_vs_plugir": {
+    "R1": {
+     "diff": 1.2,
+     "ci95": [
+      -2.5,
+      6.2
+     ],
+     "gained": 2,
+     "lost": 1
+    },
+    "R2": {
+     "diff": -3.8,
+     "ci95": [
+      -10.0,
+      2.5
+     ],
+     "gained": 2,
+     "lost": 5
+    },
+    "R3": {
+     "diff": 0.0,
+     "ci95": [
+      -6.2,
+      6.2
+     ],
+     "gained": 3,
+     "lost": 3
+    },
+    "R5": {
+     "diff": -3.8,
+     "ci95": [
+      -8.8,
+      1.2
+     ],
+     "gained": 1,
+     "lost": 4
+    },
+    "R10": {
+     "diff": -6.2,
+     "ci95": [
+      -12.5,
+      0.0
+     ],
+     "gained": 1,
+     "lost": 6
+    }
+   },
+   "paired_hits@1_vs_plugir": {
+    "R3": {
+     "diff": -17.5,
+     "ci95": [
+      -27.5,
+      -7.5
+     ],
+     "gained": 3,
+     "lost": 17
+    },
+    "R10": {
+     "diff": -18.8,
+     "ci95": [
+      -28.8,
+      -8.8
+     ],
+     "gained": 3,
+     "lost": 18
+    }
+   }
+  }
+ }
+}

@@ -37,11 +37,7 @@ def prepare_three_agents(root, retriever, pairs, *, n_states=N_STATES, offline=F
                          download_missing=True, max_input_tokens=AGENT_INPUT_TOKENS,
                          run_name="shared_agents_simple_v1", answerer="blip2"):
     
-    """Prepare the supplied matched targets and return a PreparedExperiment.
-
-    The caller owns target selection, scoring, and export, so the same cases
-    can be evaluated against teammates' methods. Importing starts no models.
-    """
+    """Prepare the supplied matched targets and return a PreparedExperiment."""
     if settings is None:
         settings = replace(AGENTS, max_targets=max(AGENTS.max_targets, len(pairs)))
     return prepare_agent_experiment(

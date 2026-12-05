@@ -1,0 +1,404 @@
+<title>Query Drift Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column; the map and its round panel sit side by side on wide screens, stacked on phones. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #17191d; --muted: #5d6470; --faint: #e3e6eb; --dot: #b7bec9;
+  --plugir: #2a78d6; --facts: #e0612d; --target: #148f63; --target-soft: rgba(20,143,99,.14);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121418; --panel: #1b1e24; --fg: #eceef2; --muted: #a2a9b5; --faint: #2c3038; --dot: #555c68;
+  --plugir: #4f93e8; --facts: #f07a48; --target: #33c48c; --target-soft: rgba(51,196,140,.16); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121418; --panel: #1b1e24; --fg: #eceef2; --muted: #a2a9b5; --faint: #2c3038; --dot: #555c68;
+  --plugir: #4f93e8; --facts: #f07a48; --target: #33c48c; --target-soft: rgba(51,196,140,.16); color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: clamp(26px, 4vw, 36px); }
+h2 { font-size: 22px; }
+h3 { font-size: 15px; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); }
+.eyebrow { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+section { display: grid; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--faint); border-radius: 10px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Explorer */
+.explorer { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 860px) { .explorer { grid-template-columns: minmax(0, 1fr); } }
+.map { position: relative; padding: 10px; min-width: 0; }
+.map svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); padding: 4px 6px 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; display: inline-block; border-radius: 50%; }
+.controls { display: flex; align-items: center; gap: 10px; padding: 8px 6px 2px; flex-wrap: wrap; }
+.controls input[type=range] { flex: 1 1 200px; accent-color: var(--fg); }
+button { font: 500 13px var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--faint); border-radius: 7px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--plugir); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.roundlabel { font: 600 14px var(--font-mono); min-width: 74px; }
+.seg { display: inline-flex; gap: 4px; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--faint); border-radius: 8px; padding: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.18); width: 176px; font-size: 12px; z-index: 5; }
+.tip img { width: 164px; height: 164px; object-fit: cover; border-radius: 5px; display: block; }
+.tip .t { padding: 5px 2px 1px; color: var(--muted); }
+.tip .t b { color: var(--fg); font-weight: 600; }
+
+.side { padding: 16px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.qa { display: grid; gap: 4px; }
+.qa .q { font-weight: 600; }
+.qa .a { color: var(--muted); }
+.method { display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--faint); }
+.mhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mname { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+.rank { font: 600 20px var(--font-mono); }
+.rank small { font-size: 12px; color: var(--muted); font-weight: 400; }
+.pill { font: 500 11px var(--font-mono); padding: 2px 7px; border-radius: 99px; }
+.pill.in { background: var(--target-soft); color: var(--target); }
+.pill.out { background: var(--faint); color: var(--muted); }
+.qtext { font-size: 13px; color: var(--muted); }
+.qtext ol { margin: 2px 0 0; padding-left: 18px; }
+.qtext .new { color: var(--facts); font-weight: 600; }
+.strip { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; border: 2px solid transparent; }
+.strip img.hit { border-color: var(--target); }
+.note { font-size: 12.5px; color: var(--muted); }
+
+/* Rank chart */
+.rankchart { padding: 14px 16px; }
+.rankchart svg { width: 100%; height: auto; display: block; }
+.axis text { fill: var(--muted); font: 11px var(--font-mono); }
+
+/* Results */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--faint); }
+th { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+th.num { text-align: right; }
+tr.best td { font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.pad { padding: 16px; display: grid; gap: 10px; align-content: start; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 70ch; }
+.visgrid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.vcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.vcol { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.grid10 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.grid10 img, .vtarget { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
+.vtarget { border: 3px solid var(--target); }
+.hist { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13px; }
+.hist .bad { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--facts); }
+.hist .tag { font: 500 10.5px var(--font-mono); color: var(--facts); margin-left: 4px; }
+.cand { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 3px 10px; align-items: center; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--faint); }
+.cand .src { font: 500 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; }
+.cand .src.vision { color: var(--facts); } .cand .src.plugir { color: var(--plugir); }
+.cand.chosen .qq { font-weight: 600; }
+.bar { height: 8px; border-radius: 4px; background: var(--faint); position: relative; }
+.bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--muted); }
+.cand.chosen .bar i { background: var(--facts); }
+.vout { font-size: 14px; }
+@media (max-width: 560px) { .visgrid { grid-template-columns: minmax(0, 1fr); } .vtarget { max-width: 160px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <div class="eyebrow">AgentIR · BLIP retrieval over 50,000 COCO images</div>
+    <h1>Query Drift Explorer</h1>
+    <p class="lede">One saved conversation, two ways to turn it into a search query. PlugIR rewrites the whole description every round. Fact fusion keeps the user's caption and averages in one short fact per answer. Both see the same questions and the same answers.</p>
+  </header>
+
+  <section aria-labelledby="ex-h">
+    <h2 id="ex-h">Walk through the conversation</h2>
+    <div class="explorer">
+      <div class="card map" id="mapcard">
+        <div class="legend">
+          <span><i class="sw" style="background:var(--plugir)"></i>PlugIR query</span>
+          <span><i class="sw" style="background:var(--facts);border-radius:2px"></i>Fact fusion query</span>
+          <span><i class="sw" style="border:2.5px solid var(--target);background:transparent"></i>Target image</span>
+          <span><i class="sw" style="background:var(--dot)"></i>Nearby images (hover)</span>
+        </div>
+        <svg id="map" viewBox="0 0 1000 640" role="img" aria-label="2D map of the images nearest to the queries, with the query position for each round"></svg>
+        <div class="tip" id="tip" hidden></div>
+        <div class="controls">
+          <button id="play" type="button" aria-label="Play through rounds">Play</button>
+          <input id="round" type="range" min="0" max="10" value="0" aria-label="Dialogue round">
+          <span class="roundlabel" id="roundlabel">Round 0</span>
+        </div>
+        <div class="controls">
+          <span class="note">Ring the top 10 of</span>
+          <div class="seg" role="group" aria-label="Which method's top 10 to ring">
+            <button type="button" data-ring="facts" aria-pressed="true">Fact fusion</button>
+            <button type="button" data-ring="plugir" aria-pressed="false">PlugIR</button>
+          </div>
+          <span class="note">Show</span>
+          <div class="seg" role="group" aria-label="Image markers">
+            <button type="button" data-show="dots" aria-pressed="true">Dots</button>
+            <button type="button" data-show="photos" aria-pressed="false">Photos</button>
+          </div>
+        </div>
+      </div>
+      <div class="card side" id="side"></div>
+    </div>
+    <p class="note">The 2D layout is a PCA projection of the 79 images that reach either method's top 30 in any round. Distances on the map are approximate. Ranks and cosine scores are exact, recomputed from the stored BLIP vectors and matching our saved results.</p>
+  </section>
+
+  <section aria-labelledby="rk-h">
+    <h2 id="rk-h">Target rank, round by round</h2>
+    <div class="card rankchart"><svg id="rankchart" viewBox="0 0 900 250" role="img" aria-label="Target rank by round for both methods"></svg></div>
+    <p class="note">PlugIR reaches rank 1 at round 4, then its rewrite adds "wedding celebration" and "in a relationship" and the target falls to 47. That one visit counts as a Hits@10 success even though the final ranking misses. Fact fusion moves from 18 to 9 and stays there.</p>
+  </section>
+
+  <section aria-labelledby="hr-h">
+    <h2 id="hr-h">Why Hits@10 and Recall@10 disagree</h2>
+    <div class="grid2">
+      <div class="card pad">
+        <h3>Definitions</h3>
+        <ul class="plain">
+          <li><b>Recall@10 at round t</b>: the target is in the top 10 at round t.</li>
+          <li><b>Hits@10 at round t</b>: the target was in the top 10 at any round up to t. Always at least Recall@10.</li>
+        </ul>
+        <p class="note">A method whose query swings around collects more brief visits to the top 10 (higher Hits@10) and loses many of them (lower Recall@10).</p>
+      </div>
+      <div class="card pad">
+        <h3>219 saved PlugIR conversations, rescored at round 10</h3>
+        <div class="tablewrap"><table style="min-width:0">
+          <thead><tr><th></th><th class="num">PlugIR</th><th class="num">Fact fusion</th></tr></thead>
+          <tbody>
+            <tr><td>Recall@10</td><td class="num">64.4</td><td class="num">77.2</td></tr>
+            <tr><td>Hits@10</td><td class="num">85.4</td><td class="num">79.0</td></tr>
+            <tr><td>Reached top 10, then lost it</td><td class="num">46</td><td class="num">4</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ab-h">
+    <h2 id="ab-h">Current experiment: vision-written questions (look before ask)</h2>
+    <p>Each round, Qwen2.5-VL-3B looks at a grid of the 10 PlugIR cluster representatives plus the conversation and writes up to 3 questions about visible differences. They join PlugIR's candidate list and the answer-entropy selector picks one. Search uses fact fusion. Same Qwen3-4B, BLIP-2 user and 50K images as every other row.</p>
+    <div class="card pad" id="vis">
+      <div class="eyebrow">One real round · target 495286 · round 8</div>
+      <h3 id="vis-cap"></h3>
+      <div class="visgrid">
+        <div class="vcol"><div class="note">What the vision model saw: PlugIR's 10 cluster representatives, as one 2×5 grid</div><div class="grid10" id="grid10"></div></div>
+        <div class="vcol"><div class="note">Target (never shown to the model)</div><img id="vtarget" class="vtarget" alt="Target image"></div>
+      </div>
+      <div class="vcols">
+        <div class="vcol"><div class="note">Rounds 1–7: PlugIR's questions (repeats and broken questions marked)</div><ol class="hist" id="hist"></ol></div>
+        <div class="vcol"><div class="note">Round 8 candidates, scored by answer entropy over the top 20 photos</div><div id="cands"></div></div>
+      </div>
+      <p id="vis-out" class="vout"></p>
+    </div>
+    <div class="card tablewrap">
+      <table>
+        <thead><tr><th>Method</th><th>Targets</th><th class="num">Round 0</th><th class="num">Recall@10, round 10</th><th class="num">Change</th><th class="num">Hits@10</th></tr></thead>
+        <tbody>
+          <tr><td>PlugIR, original</td><td>151–250 (100)</td><td class="num">76.0</td><td class="num">67.0</td><td class="num">−9.0</td><td class="num">91.0</td></tr>
+          <tr><td>PlugIR + fact fusion</td><td>151–250 (100)</td><td class="num">76.0</td><td class="num">79.0</td><td class="num">+3.0</td><td class="num">86.0</td></tr>
+          <tr><td>Entropy selector + fact fusion</td><td>251–305 (55)</td><td class="num">72.7</td><td class="num">74.5</td><td class="num">+1.8</td><td class="num">74.5</td></tr>
+          <tr><td>Retrieval-gain selector + fact fusion</td><td>251–305 (55)</td><td class="num">72.7</td><td class="num">74.5</td><td class="num">+1.8</td><td class="num">76.4</td></tr>
+          <tr class="best"><td>Vision-written questions + fact fusion</td><td>251–305 (55)</td><td class="num">72.7</td><td class="num">78.2</td><td class="num">+5.5</td><td class="num">78.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid2">
+      <div class="card pad">
+        <h3>What it shows so far</h3>
+        <ul class="plain">
+          <li>On the same 55 targets, vision-written questions beat the entropy selector by +3.6 Recall@10 (95% CI 0 to +9.1). That is 2 extra targets found, and none lost.</li>
+          <li>The vision model wrote a usable question in about a third of rounds, and one was asked in about 11% of rounds. In half of those (29 of 58), the target was already at rank 1.</li>
+        </ul>
+      </div>
+      <div class="card pad">
+        <h3>Limits</h3>
+        <ul class="plain">
+          <li>The PlugIR rows use targets 151–250. Caption-only Recall@10 is similar on both target sets (76.0 vs 72.7), but a same-target PlugIR run is still needed.</li>
+          <li>55 of 100 targets so far. The interval touches zero.</li>
+          <li>The writer is a 3B model. Ask-to-Retrieve used an 8B model; a 7B did not fit in our VM's memory.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script id="demo-data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("demo-data").textContent);
+  const svg = document.getElementById("map"), tip = document.getElementById("tip"), side = document.getElementById("side");
+  const slider = document.getElementById("round"), label = document.getElementById("roundlabel"), playBtn = document.getElementById("play");
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 1000, H = 640, PAD = 34;
+  const X = v => PAD + v * (W - 2 * PAD), Y = v => PAD + (1 - v) * (H - 2 * PAD);
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const M = { plugir: { name: "PlugIR (rewrite)", color: "var(--plugir)" }, facts: { name: "Fact fusion", color: "var(--facts)" } };
+  let ring = "facts", show = "dots", round = 0, timer = null;
+
+  const gImgs = el("g", {}, svg), gRings = el("g", {}, svg), gTarget = el("g", {}, svg), gPaths = el("g", {}, svg), gQ = el("g", {}, svg);
+  const T = D.images[D.target_index];
+  // Target marker.
+  el("circle", { cx: X(T.xy[0]), cy: Y(T.xy[1]), r: 22, fill: "var(--target-soft)", stroke: "none" }, gTarget);
+  el("circle", { cx: X(T.xy[0]), cy: Y(T.xy[1]), r: 13, fill: "none", stroke: "var(--target)", "stroke-width": 3 }, gTarget);
+  const tl = el("text", { x: X(T.xy[0]) + 26, y: Y(T.xy[1]) + 4, fill: "var(--target)", "font-family": "var(--font-mono)", "font-size": 14, "font-weight": 600 }, gTarget);
+  tl.textContent = "target";
+
+  function drawImages() {
+    gImgs.replaceChildren();
+    D.images.forEach((im, i) => {
+      const cx = X(im.xy[0]), cy = Y(im.xy[1]);
+      let node;
+      if (show === "photos") {
+        const s = i === D.target_index ? 40 : 30;
+        node = el("image", { href: im.thumb, x: cx - s / 2, y: cy - s / 2, width: s, height: s, preserveAspectRatio: "xMidYMid slice" }, gImgs);
+      } else {
+        node = el("circle", { cx, cy, r: i === D.target_index ? 7 : 6, fill: i === D.target_index ? "var(--target)" : "var(--dot)" }, gImgs);
+      }
+      const hit = el("circle", { cx, cy, r: 16, fill: "transparent", tabindex: 0, "aria-label": "Image " + im.path }, gImgs);
+      hit.addEventListener("mouseenter", e => showTip(i, cx, cy));
+      hit.addEventListener("focus", e => showTip(i, cx, cy));
+      hit.addEventListener("click", e => showTip(i, cx, cy));
+      hit.addEventListener("mouseleave", hideTip);
+      hit.addEventListener("blur", hideTip);
+    });
+  }
+  function topRanks(i) {
+    const R = D.rounds[round], out = [];
+    for (const m of ["plugir", "facts"]) { const k = R[m].top10.indexOf(i); if (k >= 0) out.push(M[m].name + " #" + (k + 1)); }
+    return out;
+  }
+  function showTip(i, cx, cy) {
+    const im = D.images[i], box = svg.getBoundingClientRect(), card = document.getElementById("mapcard").getBoundingClientRect();
+    const px = (cx / W) * box.width + box.left - card.left, py = (cy / H) * box.height + box.top - card.top;
+    const tops = topRanks(i);
+    tip.innerHTML = `<img alt="" src="${im.thumb}"><div class="t">${i === D.target_index ? "<b>Target image</b><br>" : ""}` +
+      `cosine to target <b class="mono">${im.cos_target.toFixed(3)}</b><br>` +
+      (tops.length ? `round ${round}: <b>${tops.join(", ")}</b>` : `round ${round}: outside both top 10s`) + `</div>`;
+    tip.hidden = false;
+    const tw = 178, th = tip.offsetHeight || 230;
+    let left = px + 18, top = py - th / 2;
+    if (left + tw > card.width - 4) left = px - tw - 18;
+    top = Math.max(4, Math.min(top, card.height - th - 4));
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+
+  function drawRound() {
+    const R = D.rounds[round];
+    label.textContent = "Round " + round;
+    gRings.replaceChildren(); gPaths.replaceChildren(); gQ.replaceChildren();
+    R[ring].top10.forEach(i => {
+      const im = D.images[i];
+      el("circle", { cx: X(im.xy[0]), cy: Y(im.xy[1]), r: show === "photos" ? 20 : 11, fill: "none", stroke: M[ring].color, "stroke-width": 2, opacity: .85 }, gRings);
+    });
+    for (const m of ["plugir", "facts"]) {
+      const pts = D.rounds.slice(0, round + 1).map(r => [X(r[m].xy[0]), Y(r[m].xy[1])]);
+      if (pts.length > 1) el("polyline", { points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: M[m].color, "stroke-width": 2, "stroke-opacity": .55, "stroke-dasharray": m === "plugir" ? "0" : "5 4" }, gPaths);
+      pts.slice(0, -1).forEach(p => el("circle", { cx: p[0], cy: p[1], r: 3.5, fill: M[m].color, opacity: .5 }, gPaths));
+      const [cx, cy] = pts[pts.length - 1];
+      if (m === "plugir") el("circle", { cx, cy, r: 10, fill: M[m].color, stroke: "var(--panel)", "stroke-width": 2.5 }, gQ);
+      else el("rect", { x: cx - 9.5, y: cy - 9.5, width: 19, height: 19, rx: 3, fill: M[m].color, stroke: "var(--panel)", "stroke-width": 2.5 }, gQ);
+      const t = el("text", { x: cx + 14, y: cy - 12, fill: M[m].color, "font-family": "var(--font-mono)", "font-size": 13, "font-weight": 600 }, gQ);
+      t.textContent = "rank " + R[m].rank;
+    }
+    drawSide(R);
+    drawRankChart();
+  }
+
+  function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+  function methodBlock(R, m, body) {
+    const prev = round ? D.rounds[round - 1][m].rank : null, r = R[m].rank;
+    const delta = prev == null ? "" : (r < prev ? `▲ ${prev - r}` : r > prev ? `▼ ${r - prev}` : "no change");
+    const strip = R[m].top10.map(i => `<img alt="" class="${i === D.target_index ? "hit" : ""}" src="${D.images[i].thumb}">`).join("");
+    return `<div class="method">
+      <div class="mhead"><span class="mname"><i class="sw" style="background:${M[m].color};${m === "facts" ? "border-radius:2px" : ""}"></i>${M[m].name}</span>
+      <span class="rank">${r}<small> ${delta}</small></span></div>
+      <div><span class="pill ${r <= 10 ? "in" : "out"}">${r <= 10 ? "in top 10" : "outside top 10"}</span>
+      <span class="note mono">cosine to target ${R[m].cos_target.toFixed(3)}</span></div>
+      <div class="qtext">${body}</div>
+      <div class="note">Top 10 this round${R[m].top10.includes(D.target_index) ? " (target outlined)" : ""}</div>
+      <div class="strip">${strip}</div></div>`;
+  }
+  function drawSide(R) {
+    const qa = round === 0
+      ? `<div class="eyebrow">Round 0 · caption only</div><div class="q">"${esc(D.caption)}"</div><div class="a">Both methods search with the user's caption.</div>`
+      : `<div class="eyebrow">Round ${round} · question and simulated user's answer</div><div class="q">${esc(R.question)}</div><div class="a">BLIP-2 answer: "${esc(R.answer)}"</div>`;
+    const plugBody = `Rewritten description:<br>"${esc(R.rewrite)}"`;
+    const factList = [`<li>${esc(D.caption)}</li>`].concat(R.fact_list.map(f => `<li class="${f === R.new_fact && round ? "new" : ""}">${esc(D.caption)}, <b>${esc(f)}</b></li>`)).join("");
+    const factBody = `Average of ${R.fact_list.length + 1} separate queries${round && !R.new_fact ? " (no usable fact this round)" : ""}:<ol>${factList}</ol>`;
+    side.innerHTML = `<div class="qa">${qa}</div>` + methodBlock(R, "plugir", plugBody) + methodBlock(R, "facts", factBody);
+  }
+
+  const rc = document.getElementById("rankchart");
+  function drawRankChart() {
+    rc.replaceChildren();
+    const L = 52, Rt = 120, Tp = 16, B = 34, w = 900 - L - Rt, h = 250 - Tp - B, maxR = 50;
+    const x = i => L + i * w / 10, y = r => Tp + (Math.min(r, maxR) - 1) / (maxR - 1) * h;
+    const ax = el("g", { class: "axis" }, rc);
+    [1, 10, 20, 30, 40, 50].forEach(r => {
+      el("line", { x1: L, x2: L + w, y1: y(r), y2: y(r), stroke: "var(--faint)", "stroke-width": 1 }, ax);
+      const t = el("text", { x: L - 8, y: y(r) + 4, "text-anchor": "end" }, ax); t.textContent = r;
+    });
+    el("rect", { x: L, y: y(1) - 3, width: w, height: y(10) - y(1) + 3, fill: "var(--target-soft)" }, ax);
+    const tt = el("text", { x: L + w + 8, y: (y(1) + y(10)) / 2 + 4, fill: "var(--target)" }, ax); tt.textContent = "top 10";
+    for (let i = 0; i <= 10; i++) { const t = el("text", { x: x(i), y: 250 - 12, "text-anchor": "middle" }, ax); t.textContent = i; }
+    const yl = el("text", { x: 12, y: Tp + h / 2, transform: `rotate(-90 12 ${Tp + h / 2})`, "text-anchor": "middle" }, ax); yl.textContent = "target rank";
+    el("line", { x1: x(round), x2: x(round), y1: Tp, y2: Tp + h, stroke: "var(--muted)", "stroke-dasharray": "3 3" }, rc);
+    for (const m of ["plugir", "facts"]) {
+      const pts = D.rounds.map((r, i) => [x(i), y(r[m].rank)]);
+      el("polyline", { points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: M[m].color, "stroke-width": 2 }, rc);
+      pts.forEach((p, i) => m === "plugir"
+        ? el("circle", { cx: p[0], cy: p[1], r: i === round ? 6 : 4, fill: M[m].color, stroke: "var(--panel)", "stroke-width": 1.5 }, rc)
+        : el("rect", { x: p[0] - (i === round ? 6 : 4), y: p[1] - (i === round ? 6 : 4), width: i === round ? 12 : 8, height: i === round ? 12 : 8, rx: 1.5, fill: M[m].color, stroke: "var(--panel)", "stroke-width": 1.5 }, rc));
+      const last = pts[10], t = el("text", { x: last[0] + 10, y: last[1] + 4, fill: M[m].color, "font-family": "var(--font-mono)", "font-size": 12, "font-weight": 600 }, rc);
+      t.textContent = (m === "plugir" ? "PlugIR " : "Facts ") + D.rounds[10][m].rank;
+    }
+  }
+
+  slider.addEventListener("input", () => { round = +slider.value; hideTip(); drawRound(); });
+  playBtn.addEventListener("click", () => {
+    if (timer) { clearInterval(timer); timer = null; playBtn.textContent = "Play"; return; }
+    if (round === 10) { round = 0; slider.value = 0; drawRound(); }
+    playBtn.textContent = "Pause";
+    timer = setInterval(() => {
+      if (round >= 10) { clearInterval(timer); timer = null; playBtn.textContent = "Play"; return; }
+      round++; slider.value = round; drawRound();
+    }, 1400);
+  });
+  document.querySelectorAll("[data-ring]").forEach(b => b.addEventListener("click", () => {
+    ring = b.dataset.ring; document.querySelectorAll("[data-ring]").forEach(o => o.setAttribute("aria-pressed", o === b)); drawRound();
+  }));
+  document.querySelectorAll("[data-show]").forEach(b => b.addEventListener("click", () => {
+    show = b.dataset.show; document.querySelectorAll("[data-show]").forEach(o => o.setAttribute("aria-pressed", o === b)); drawImages(); drawRound();
+  }));
+  // Vision-written example.
+  (() => {
+    const V = D.vision; if (!V) return;
+    document.getElementById("vis-cap").textContent = `Caption: "${V.caption}"`;
+    document.getElementById("grid10").innerHTML = V.grid_thumbs.map(t => `<img alt="" src="${t}">`).join("");
+    document.getElementById("vtarget").src = V.target_thumb;
+    const seen = new Set();
+    document.getElementById("hist").innerHTML = V.history.slice(1, 8).map(h => {
+      const q = (h.q || "").replace(/^\*\*Question:\*\*\s*/, "");
+      const key = q.toLowerCase(), rep = seen.has(key); seen.add(key);
+      const broken = /\*\*|retrieval candidates/.test(h.q || "");
+      const tag = rep ? "repeat" : broken ? "broken" : "";
+      return `<li><span class="${tag ? "bad" : ""}">${esc(h.q)}</span>${tag ? `<span class="tag">${tag}</span>` : ""} <span class="note mono">rank ${h.rank}</span></li>`;
+    }).join("");
+    const maxE = Math.max(...V.candidates.map(c => c.entropy));
+    document.getElementById("cands").innerHTML = V.candidates.map(c => `<div class="cand ${c.q === V.chosen ? "chosen" : ""}">
+      <div><span class="src ${c.source}">${c.source === "vision" ? "vision-written" : "PlugIR"}</span><div class="qq">${esc(c.q)}</div></div>
+      <div><div class="bar"><i style="width:${(100 * c.entropy / maxE).toFixed(0)}%"></i></div><div class="note mono">${c.entropy.toFixed(2)}</div></div></div>`).join("");
+    document.getElementById("vis-out").innerHTML = `<b>Asked:</b> ${esc(V.chosen)} <b>User (BLIP-2):</b> "${esc(V.answer)}". <b>Target rank:</b> <span class="mono">${V.rank_before} → ${V.rank_after}</span>.`;
+  })();
+  drawImages(); drawRound();
+})();
+</script>

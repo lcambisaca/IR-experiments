@@ -1,6 +1,6 @@
 """Compare live arms on their shared targets against the saved PlugIR + Qwen control (3B user, targets 151-250).
 
-    python3 scripts/compare_arms.py --name debate_30 Debate=results/debate/debate_30.json "Agent Probe=results/agent_probe/agent_probe_60.json"
+    python3 scripts/compare_arms.py --name debatefix_80 "Debate + fix=results/conversations/debate_fix_qwenuser_targets_151_250.json"
       -> results/arms/<name>.{json,png,pdf}, <name>_ranks.csv (target, round, rank per arm)
 Hits@k(t): in top k at any round <= t. Recall@10(t): in top 10 at round t. Paired bootstrap CI vs PlugIR.
 """

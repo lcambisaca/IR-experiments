@@ -1,4 +1,4 @@
-"""Matan's reranking agent (Nov 19 meeting): a vision model reads the dialogue so far and one photo,
+"""Reranking agent: a vision model reads the dialogue so far and one photo,
 and says accept / partial / reject.
 
     sanity  - per target, rounds 0/5/10: the target, 5 random photos, 5 near misses (top BLIP non-targets).
@@ -7,7 +7,7 @@ and says accept / partial / reject.
     rerank  - judge PlugIR's top 50 at every round of saved live PlugIR conversations.
     score   - (CPU) Hits@10 / Recall@10 per round: PlugIR order vs reranked order.
 
-Rerank rule fixed before any reranking ran (Matan's naive rule): accepted photos first, in PlugIR's
+Rerank rule fixed before any reranking ran: accepted photos first, in PlugIR's
 original order, then everything else in original order. Secondary rules: three tiers
 (accept > partial > reject), and sorting by P(accept). Ranks below 50 are never changed.
 Reranking only changes what the user is shown; PlugIR's next question comes from its top 100
@@ -30,7 +30,8 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-MODELS = {"3b": "Qwen/Qwen2.5-VL-3B-Instruct", "7b": "Qwen/Qwen2.5-VL-7B-Instruct"}
+MODELS = {"3b": "Qwen/Qwen2.5-VL-3B-Instruct", "7b": "Qwen/Qwen2.5-VL-7B-Instruct",
+          "idefics3": "HuggingFaceM4/Idefics3-8B-Llama3"}  # Llama 3.1 + SigLIP: a judge with no Qwen parts
 MAX_PIXELS = 256 * 28 * 28
 DEPTH = 50
 SANITY_ROUNDS = (0, 5, 10)
@@ -59,15 +60,23 @@ def dialogue_text(conversation, round_index):
 class Judge:
     def __init__(self, key):
         import torch
-        from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+        from transformers import AutoProcessor
         self.torch, self.key = torch, key
-        self.processor = AutoProcessor.from_pretrained(MODELS[key], max_pixels=MAX_PIXELS)
+        if key == "idefics3":
+            from transformers import Idefics3ForConditionalGeneration as Model
+            # One 364 px view per photo (~170 tokens, close to Qwen's 256); no tiling.
+            self.processor = AutoProcessor.from_pretrained(MODELS[key], do_image_splitting=False)
+        else:
+            from transformers import Qwen2_5_VLForConditionalGeneration as Model
+            self.processor = AutoProcessor.from_pretrained(MODELS[key], max_pixels=MAX_PIXELS)
         self.processor.tokenizer.padding_side = "left"
-        self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            MODELS[key], torch_dtype=torch.bfloat16, low_cpu_mem_usage=True).eval().to("cuda")
-        ids = [self.processor.tokenizer.encode(w, add_special_tokens=False)[0] for w in LABELS]
-        assert len(set(ids)) == 3, ids
-        self.ids = ids
+        self.model = Model.from_pretrained(MODELS[key], torch_dtype=torch.bfloat16, low_cpu_mem_usage=True).eval().to("cuda")
+        tok = self.processor.tokenizer
+        # Qwen: the first token of each word. Idefics3 answers after "Assistant:", so sum the spaced and capitalised forms.
+        forms = (lambda w: [w]) if key != "idefics3" else (lambda w: [w, " " + w, w.capitalize(), " " + w.capitalize()])
+        self.ids = [[tok.encode(f, add_special_tokens=False)[0] for f in forms(w)] for w in LABELS]
+        flat = [i for ids in self.ids for i in ids]
+        assert len(set(flat)) == len(flat), self.ids
 
     def __call__(self, dialogue, paths, batch=10):
         from PIL import Image
@@ -78,15 +87,17 @@ class Judge:
         out = []
         for i in range(0, len(paths), batch):
             images = [Image.open(p).convert("RGB") for p in paths[i:i + batch]]
-            inputs = self.processor(text=[text] * len(images), images=images, padding=True,
+            nested = [[im] for im in images] if self.key == "idefics3" else images
+            inputs = self.processor(text=[text] * len(images), images=nested, padding=True,
                                     return_tensors="pt").to("cuda")
             with torch.inference_mode():
                 logits = self.model(**inputs).logits[:, -1, :].float()
             full = logits.softmax(-1)
-            three = logits[:, self.ids].softmax(-1)
-            for row, mass in zip(three.tolist(), full[:, self.ids].sum(-1).tolist()):
+            mass = torch.stack([full[:, ids].sum(-1) for ids in self.ids], -1)  # [batch, 3]
+            three = mass / mass.sum(-1, keepdim=True)
+            for row, m in zip(three.tolist(), mass.sum(-1).tolist()):
                 out.append({"p_accept": row[0], "p_partial": row[1], "p_reject": row[2],
-                            "label": LABELS[max(range(3), key=row.__getitem__)], "label_mass": mass})
+                            "label": LABELS[max(range(3), key=row.__getitem__)], "label_mass": m})
         return out
 
 
@@ -142,13 +153,17 @@ def experiment_conversations(folder, method):
 
 
 def run(args):
-    if args.experiment:
-        conversations = experiment_conversations(ROOT / args.experiment, args.method)
-    else:
-        conversations = [c for f in args.conversations for c in json.loads((ROOT / f).read_text(encoding="utf-8"))["conversations"]]
     retriever, index, image = setup()
     judge = Judge(args.model)
     paths = retriever.cache.paths
+    if args.experiment:
+        conversations = experiment_conversations(ROOT / args.experiment, args.method)
+    else:
+        conversations = [c for f in args.conversations for c in json.load(open(ROOT / f))["conversations"]]
+    if getattr(args, "limit", 0):
+        conversations = conversations[:args.limit]
+    only = {int(x) for x in args.rounds.split(",")} if getattr(args, "rounds", "") else None
+    caption_only, stop_rank1 = getattr(args, "caption_only", False), getattr(args, "stop_rank1", False)
     out = OUT / f"{args.mode}_{args.model}{args.tag}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     done, started, judged, mismatches = done_keys(out), time.time(), 0, 0
@@ -156,13 +171,20 @@ def run(args):
         for n, conv in enumerate(conversations, 1):
             target = index[conv["target"]]
             rounds = SANITY_ROUNDS if args.mode == "sanity" else range(len(conv["states"]))
+            seen, stopped = {}, False  # caption-only: image -> verdict, reused across rounds
             for r in rounds:
-                if r >= len(conv["states"]):
+                if r >= len(conv["states"]) or (only is not None and r not in only):
                     continue
                 state = conv["states"][r]
                 scores, top = top_list(retriever, state["query"], DEPTH)
                 rank = int((scores > scores[target]).sum()) + 1
                 mismatches += rank != state["target_rank"]
+                if stopped:
+                    if (conv["target"], r, "__skipped__") not in done:
+                        sink.write(json.dumps({"target": conv["target"], "round": r, "image": "__skipped__",
+                            "kind": "skipped", "blip_rank": None, "target_blip_rank": rank,
+                            "saved_target_rank": state["target_rank"], "model": args.model}) + "\n")
+                    continue
                 if args.mode == "sanity":
                     near = [i for i in top if i != target][:N_NEAR]
                     rng = random.Random(f"{SEED}-{conv['target']}-{r}")
@@ -176,17 +198,34 @@ def run(args):
                         + [(i, "random", None) for i in rand]
                 else:
                     items = [(i, "target" if i == target else "other", k + 1) for k, i in enumerate(top)]
+                all_items = items
                 items = [it for it in items if (conv["target"], r, paths[it[0]]) not in done]
-                if not items:
-                    continue
-                with ThreadPoolExecutor(8) as pool:
-                    files = list(pool.map(lambda it: image(paths[it[0]]), items))
-                verdicts = judge(dialogue_text(conv, r), files)
-                for (i, kind, blip_rank), v in zip(items, verdicts):
+                new = [it for it in items if it[0] not in seen]
+                if new:
+                    with ThreadPoolExecutor(8) as pool:
+                        files = list(pool.map(lambda it: image(paths[it[0]]), new))
+                    verdicts = judge(dialogue_text(conv, 0 if caption_only else r), files)
+                    judged += len(new)
+                    if caption_only:
+                        seen.update({it[0]: v for it, v in zip(new, verdicts)})
+                    else:
+                        fresh = {it[0]: v for it, v in zip(new, verdicts)}
+                for i, kind, blip_rank in items:
+                    v = seen[i] if caption_only else fresh[i]
                     sink.write(json.dumps({"target": conv["target"], "round": r, "image": paths[i], "kind": kind,
                         "blip_rank": blip_rank, "target_blip_rank": rank, "saved_target_rank": state["target_rank"],
                         "model": args.model, **v}) + "\n")
-                judged += len(items)
+                if stop_rank1 and r >= 1 and target in top:
+                    # Rows for this round may come partly from an earlier (resumed) run, so reread them.
+                    labels = {paths[i]: None for i, _, _ in all_items}
+                    rows = [json.loads(l) for l in open(out)] if len(items) < len(all_items) else []
+                    got = {x["image"]: x["label"] for x in rows if x["target"] == conv["target"] and x["round"] == r}
+                    if items:
+                        got.update({paths[i]: (seen[i] if caption_only else fresh[i])["label"] for i, _, _ in items})
+                    labels.update(got)
+                    accepted = [i for i, _, _ in all_items if labels[paths[i]] == "accept"]
+                    first = accepted[0] if accepted else all_items[0][0]
+                    stopped = first == target
             sink.flush()
             rate = judged / max(time.time() - started, 1)
             print(f"{time.strftime('%H:%M:%S')} {args.mode} {args.model} target {n}/{len(conversations)} "
@@ -303,7 +342,16 @@ if __name__ == "__main__":
     parser.add_argument("--output", default="")
     parser.add_argument("--tag", default="", help="suffix for output files, e.g. _qwenuser")
     parser.add_argument("--dir", default="", help="judgement folder (default runs/vlm_judge); results/vlm_rerank has the saved run")
+    parser.add_argument("--depth", type=int, default=DEPTH, help="rerank PlugIR's top N per round (default 50)")
+    parser.add_argument("--caption-only", action="store_true",
+                        help="judge every round's photos against the caption alone (each photo judged once per target)")
+    parser.add_argument("--rounds", default="", help="comma list of rounds to judge, e.g. 0 (default all)")
+    parser.add_argument("--limit", type=int, default=0, help="only the first N conversations")
+    parser.add_argument("--stop-rank1", action="store_true",
+                        help="after the judge puts the target at rank 1 in a round >= 1, skip judging later rounds "
+                             "(cumulative Hits can no longer change); skipped rounds get one 'skipped' row")
     args = parser.parse_args()
+    DEPTH = args.depth  # module global, read by run() and score()
     if bool(args.experiment) != bool(args.method):
         parser.error("Use --experiment and --method together.")
     if args.experiment:

@@ -27,10 +27,7 @@ def require_cuda(device):
 
 
 class Qwen3:
-    """OpenAI-shaped local transport preserving upstream messages, options and single calls.
-    No prompt changes or content repairs. Original calls keep their 512-token
-    ceiling; structured agent batches may explicitly opt into a 1024-token ceiling.
-    """
+    """OpenAI-shaped local transport preserving upstream messages, options and single calls."""
 
     def __init__(self, folder, *, device="cuda", offline=False, max_input_tokens=4096, seed=1021,
                  max_output_tokens=512):
@@ -77,10 +74,7 @@ class Qwen3:
             torch.cuda.empty_cache()
 
     def create(self, **kwargs):
-        """Replace original ChatCompletion.create with local inference, preserving request text.
-        Failures escape the original unbounded network retry handlers through a
-        dedicated stop signal; the outer wrapper saves progress and cleans up.
-        """
+        """Replace original ChatCompletion.create with local inference, preserving request text."""
         stage = inspect.currentframe().f_back.f_code.co_name
         try:
             return self._create(stage, kwargs)
@@ -88,10 +82,7 @@ class Qwen3:
             raise UpstreamExecutionStop(f"Local Qwen call failed in {stage}: {error}") from error
 
     def _create(self, stage, kwargs):
-        """Generate/cache one original request and return its OpenAI-shaped response.
-        Honour original temperature/max_tokens/top_p/seed. Isolate sampling RNG
-        so a Qwen call cannot alter the KMeans random initialization sequence.
-        """
+        """Generate/cache one original request and return its OpenAI-shaped response."""
         from transformers import __version__ as transformers_version
         limit = getattr(self, "max_output_tokens", 512)
         if (kwargs.get("n", 1) != 1 or type(kwargs.get("max_tokens")) is not int
@@ -179,10 +170,7 @@ class Blip2Answerer:
             torch.cuda.empty_cache()
 
     def answer_original(self, original_function, image_path, query):
-        """Call upstream generate_answer with FP16 pixels or replay its saved answer.
-        Preserve the prompt, decoding and greedy checkpoint defaults; our former
-        extra 32-token output cap and answer-content repairs are removed.
-        """
+        """Call upstream generate_answer with FP16 pixels or replay its saved answer."""
         from transformers import __version__ as transformers_version
         request = {"image_sha256": digest(image_path), "query": query, "source_sha256": GENERATOR_SHA256,
                    "model": BLIP2_ID, "revision": BLIP2_REVISION, "torch": torch.__version__,
@@ -212,10 +200,7 @@ VLM_MAX_PIXELS = 256 * 28 * 28  # About 256 image tokens per photo; enough for s
 
 
 class VisionAnswerer:
-    """The answer-entropy agent's own vision model (deliberately not BLIP-2, which plays the user).
-    Answers one question about a batch of candidate photos in a few words, greedy.
-    Answers are cached per (photo, question), so interrupted runs resume without recomputation.
-    """
+    """The answer-entropy agent's own vision model (deliberately not BLIP-2, which plays the user)."""
 
     def __init__(self, folder, *, device="cuda", offline=False):
         self.device = require_cuda(device)
@@ -282,10 +267,7 @@ def target_answerer_spec(name):
 
 
 class QwenVLAnswerer:
-    """Simulated user played by Qwen2.5-VL-3B instead of BLIP-2 (Matan, Nov 19 meeting).
-    Receives the target photo and the caller's description-plus-question query.
-    Same interface as Blip2Answerer; answers are cached per photo and query.
-    """
+    """Simulated user played by Qwen2.5-VL-3B instead of BLIP-2."""
     MAX_PIXELS = 512 * 28 * 28  # More detail than the agent's candidate-photo view.
     PROMPT = ("You are looking at the photo you have in mind and answering a question about it. "
               "Answer in a short phrase with the specific detail asked for (for example a colour, "

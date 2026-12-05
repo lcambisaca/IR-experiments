@@ -71,7 +71,7 @@ The prompts, roles, two discussion rounds, coordinator revision, answering, Plug
 PYTHONPATH=src python scripts/run_debate_live.py --start 150 --targets 10          # original Debate
 PYTHONPATH=src python scripts/run_debate_live.py --fix --start 150 --targets 10    # Debate + fix
 python3 scripts/compare_arms.py --name debate_45 Debate=results/conversations/debate_qwenuser_targets_151_250.json \
-    "Agent Probe=results/conversations/agent_probe_qwenuser_targets_151_210.json"
+    "Agent Probe=results/agent_probe/agent_probe_60.json"
 ```
 
 The GCP launcher is `scripts/debate.sh`. It is resumable after a spot preemption.

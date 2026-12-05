@@ -1,0 +1,487 @@
+{
+ "name": "qwen_user160",
+ "targets": 160,
+ "A_judge_stats": {
+  "by_round": [
+   {
+    "round": 0,
+    "target_in_top50": 147,
+    "target_accepted_%": 85.0,
+    "wrong_accepted_%": 32.5,
+    "accepted_per_round": 16.7
+   },
+   {
+    "round": 1,
+    "target_in_top50": 149,
+    "target_accepted_%": 67.8,
+    "wrong_accepted_%": 24.0,
+    "accepted_per_round": 12.4
+   },
+   {
+    "round": 2,
+    "target_in_top50": 147,
+    "target_accepted_%": 71.4,
+    "wrong_accepted_%": 23.0,
+    "accepted_per_round": 12.0
+   },
+   {
+    "round": 3,
+    "target_in_top50": 152,
+    "target_accepted_%": 85.5,
+    "wrong_accepted_%": 27.4,
+    "accepted_per_round": 14.2
+   },
+   {
+    "round": 4,
+    "target_in_top50": 148,
+    "target_accepted_%": 85.8,
+    "wrong_accepted_%": 27.6,
+    "accepted_per_round": 14.3
+   },
+   {
+    "round": 5,
+    "target_in_top50": 148,
+    "target_accepted_%": 83.1,
+    "wrong_accepted_%": 27.9,
+    "accepted_per_round": 14.4
+   },
+   {
+    "round": 6,
+    "target_in_top50": 147,
+    "target_accepted_%": 84.4,
+    "wrong_accepted_%": 28.5,
+    "accepted_per_round": 14.8
+   },
+   {
+    "round": 7,
+    "target_in_top50": 147,
+    "target_accepted_%": 89.1,
+    "wrong_accepted_%": 29.8,
+    "accepted_per_round": 15.4
+   },
+   {
+    "round": 8,
+    "target_in_top50": 148,
+    "target_accepted_%": 83.1,
+    "wrong_accepted_%": 28.3,
+    "accepted_per_round": 14.7
+   },
+   {
+    "round": 9,
+    "target_in_top50": 147,
+    "target_accepted_%": 87.8,
+    "wrong_accepted_%": 28.9,
+    "accepted_per_round": 15.0
+   },
+   {
+    "round": 10,
+    "target_in_top50": 148,
+    "target_accepted_%": 85.8,
+    "wrong_accepted_%": 30.2,
+    "accepted_per_round": 15.6
+   }
+  ],
+  "by_bucket": [
+   {
+    "blip_rank": "1",
+    "target_cases": 942,
+    "target_accepted_%": 84.9,
+    "wrong_accepted_%": 60.6
+   },
+   {
+    "blip_rank": "2-5",
+    "target_cases": 384,
+    "target_accepted_%": 81.0,
+    "wrong_accepted_%": 43.6
+   },
+   {
+    "blip_rank": "6-10",
+    "target_cases": 107,
+    "target_accepted_%": 82.2,
+    "wrong_accepted_%": 35.9
+   },
+   {
+    "blip_rank": "11-20",
+    "target_cases": 76,
+    "target_accepted_%": 69.7,
+    "wrong_accepted_%": 30.5
+   },
+   {
+    "blip_rank": "21-50",
+    "target_cases": 119,
+    "target_accepted_%": 78.2,
+    "wrong_accepted_%": 23.4
+   }
+  ],
+  "target_moves_(target,round)_pairs": {
+   "rescued_into_top10": 45,
+   "pushed_out_of_top10": 27,
+   "moved_up": 266,
+   "moved_down": 123,
+   "same": 1167
+  },
+  "missed_target_p_reject_quantiles": [
+   0.435,
+   0.518,
+   0.7
+  ]
+ },
+ "B_depth": {
+  "0": {
+   "hits10": [
+    75.0,
+    78.75,
+    85.625,
+    86.25,
+    87.5,
+    88.125,
+    89.375,
+    89.375,
+    90.0,
+    90.0,
+    91.875
+   ],
+   "hits1": [
+    44.375,
+    53.75,
+    62.5,
+    66.25,
+    67.5,
+    70.0,
+    73.125,
+    75.0,
+    75.625,
+    76.875,
+    78.75
+   ]
+  },
+  "10": {
+   "hits10": [
+    75.0,
+    78.75,
+    85.625,
+    86.25,
+    87.5,
+    88.125,
+    89.375,
+    89.375,
+    90.0,
+    90.0,
+    91.875
+   ],
+   "hits1": [
+    46.875,
+    58.125,
+    63.75,
+    68.75,
+    70.625,
+    71.25,
+    74.375,
+    76.25,
+    77.5,
+    78.125,
+    80.0
+   ]
+  },
+  "20": {
+   "hits10": [
+    76.25,
+    81.25,
+    87.5,
+    90.625,
+    91.25,
+    91.25,
+    92.5,
+    93.125,
+    93.125,
+    93.125,
+    94.375
+   ],
+   "hits1": [
+    47.5,
+    57.5,
+    63.125,
+    68.75,
+    70.625,
+    71.875,
+    75.0,
+    76.875,
+    78.125,
+    78.75,
+    80.0
+   ]
+  },
+  "30": {
+   "hits10": [
+    76.25,
+    82.5,
+    88.125,
+    91.875,
+    91.875,
+    91.875,
+    93.125,
+    93.75,
+    93.75,
+    93.75,
+    95.0
+   ],
+   "hits1": [
+    47.5,
+    57.5,
+    63.125,
+    69.375,
+    71.25,
+    72.5,
+    75.625,
+    77.5,
+    78.75,
+    79.375,
+    80.625
+   ]
+  },
+  "40": {
+   "hits10": [
+    76.25,
+    82.5,
+    88.125,
+    93.125,
+    93.125,
+    93.75,
+    94.375,
+    94.375,
+    94.375,
+    94.375,
+    95.625
+   ],
+   "hits1": [
+    47.5,
+    56.875,
+    63.125,
+    69.375,
+    71.25,
+    72.5,
+    75.625,
+    77.5,
+    78.75,
+    79.375,
+    80.625
+   ]
+  },
+  "50": {
+   "hits10": [
+    76.875,
+    82.5,
+    88.125,
+    93.125,
+    93.125,
+    93.75,
+    94.375,
+    94.375,
+    94.375,
+    95.0,
+    95.625
+   ],
+   "hits1": [
+    47.5,
+    56.875,
+    63.125,
+    69.375,
+    71.25,
+    72.5,
+    75.625,
+    77.5,
+    78.75,
+    79.375,
+    80.625
+   ]
+  }
+ },
+ "C_deeper_rerank_upper_bound": {
+  "not_in_top10_(target,round)_by_rank": {
+   "11-50": 195,
+   "51-200": 104,
+   "201-1000": 27,
+   ">1000": 1
+  },
+  "never_found_targets": 13,
+  "never_found_but_in_top50_some_round": 13,
+  "never_found_but_in_top200_some_round": 13
+ },
+ "D_negative_feedback": {
+  "rank_mismatches_vs_saved": 0,
+  "tune_targets": 80,
+  "test_targets": 80,
+  "baseline_tune_mean_hits10_rounds1_10": 85.75,
+  "grid": [
+   {
+    "alpha": 0.05,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 85.75
+   },
+   {
+    "alpha": 0.05,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 84.62
+   },
+   {
+    "alpha": 0.05,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 85.75
+   },
+   {
+    "alpha": 0.1,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 85.75
+   },
+   {
+    "alpha": 0.1,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 85.0
+   },
+   {
+    "alpha": 0.1,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 85.75
+   },
+   {
+    "alpha": 0.2,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 85.5
+   },
+   {
+    "alpha": 0.2,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 85.38
+   },
+   {
+    "alpha": 0.2,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 86.5
+   },
+   {
+    "alpha": 0.3,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 85.12
+   },
+   {
+    "alpha": 0.3,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 85.25
+   },
+   {
+    "alpha": 0.3,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 86.5
+   },
+   {
+    "alpha": 0.5,
+    "threshold": 0.5,
+    "tune_mean_hits10_rounds1_10": 80.75
+   },
+   {
+    "alpha": 0.5,
+    "threshold": 0.8,
+    "tune_mean_hits10_rounds1_10": 81.38
+   },
+   {
+    "alpha": 0.5,
+    "threshold": 0.95,
+    "tune_mean_hits10_rounds1_10": 85.38
+   }
+  ],
+  "chosen": {
+   "alpha": 0.2,
+   "threshold": 0.95,
+   "tune_mean_hits10_rounds1_10": 86.5
+  },
+  "test": {
+   "plugir": {
+    "hits10": [
+     80.0,
+     83.75,
+     87.5,
+     87.5,
+     87.5,
+     88.75,
+     91.25,
+     91.25,
+     92.5,
+     92.5,
+     93.75
+    ],
+    "hits1": [
+     51.25,
+     63.75,
+     75.0,
+     75.0,
+     76.25,
+     78.75,
+     78.75,
+     80.0,
+     80.0,
+     80.0,
+     81.25
+    ]
+   },
+   "negative_feedback": {
+    "hits10": [
+     80.0,
+     83.75,
+     87.5,
+     87.5,
+     87.5,
+     88.75,
+     91.25,
+     91.25,
+     92.5,
+     92.5,
+     92.5
+    ],
+    "hits1": [
+     51.25,
+     62.5,
+     72.5,
+     72.5,
+     73.75,
+     75.0,
+     76.25,
+     76.25,
+     76.25,
+     78.75,
+     80.0
+    ]
+   },
+   "negative_feedback_incl_current_round": {
+    "hits10": [
+     78.75,
+     82.5,
+     86.25,
+     87.5,
+     87.5,
+     88.75,
+     91.25,
+     91.25,
+     92.5,
+     92.5,
+     92.5
+    ],
+    "hits1": [
+     48.75,
+     58.75,
+     70.0,
+     71.25,
+     71.25,
+     75.0,
+     75.0,
+     75.0,
+     75.0,
+     77.5,
+     78.75
+    ]
+   }
+  },
+  "test_round10_hits10_only_nf": 0,
+  "test_round10_hits10_only_plugir": 1,
+  "target_rejected_and_subtracted_(target,round)": 0
+ }
+}

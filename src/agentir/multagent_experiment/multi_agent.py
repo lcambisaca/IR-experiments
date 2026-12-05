@@ -326,12 +326,7 @@ class RetrievalContext:
                     @ self.retriever.images.T).squeeze(0).cpu()
 
     def candidates(self, query, interaction, role, record):
-        """Call original entropy/KMeans selection with deterministic context-specific RNG.
-
-        Returned caption strings are linked to matching members of the current
-        window. Identical catalogue captions use the highest-ranked matching ID;
-        this is a caption evidence ID, not a claim to recover the original representative index.
-        """
+        """Call original entropy/KMeans selection with deterministic context-specific RNG."""
         scores = self.scores(query)
         window = int(self.settings.threshold_low - interaction * (self.settings.threshold_low / 10.))
         top = scores.argsort()[-window:]
@@ -517,11 +512,7 @@ def generate_and_filter_proposals(chat, record, neutral, shared, prior_attempts,
 
 
 def question_round(chat, context, record, neutral, interaction, *, critique, prior_attempts=()):
-    """Generate/filter proposals, regenerate an empty pool once, then select a question.
-
-    No target identity, pixels, target ranks, saved human answers or future states
-    enter this function. Returns all candidate/critique evidence for later audits.
-    """
+    """Generate/filter proposals, regenerate an empty pool once, then select a question."""
     shared = context.candidates(neutral, interaction, "shared", record)
     generation_attempts = []
     rejected = {}

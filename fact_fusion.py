@@ -3,7 +3,7 @@
 No new dialogue and no GPU: the conversations already exist, and only the final search query changes,
 so (as with the caption mix) every method below sees exactly the same questions and answers.
 
-PRE-REGISTERED (fixed before any result was seen, Nov 12):
+PRE-REGISTERED:
   Data      primary: the 119 live PlugIR + Qwen3-4B conversations (targets 31+, the reported baseline).
             secondary: PlugIR targets 1-30, and ES-EIG v2 targets 1-30 (finished ones).
   Facts     Qwen3-4B-Instruct-2507 (the live runs' checkpoint, local transformers, greedy) turns each question + answer into one short

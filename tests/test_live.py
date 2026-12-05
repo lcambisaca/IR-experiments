@@ -182,10 +182,7 @@ def wrapped(case, tmp_path, *, questioner=None, n_states=11, kmeans=None, target
 
 
 def original_oracle(case, *, known=False, kmeans=None):
-    """Independently compile the unmodified original ten-round loop as a parity oracle.
-    This deliberately does not use our loader or loop adapter. Only replace the
-    image resolver and model transports; all source statements remain intact.
-    """
+    """Independently compile the unmodified original ten-round loop as a parity oracle."""
     source, path = verified_source('generate_dialog.py')
     tree = ast.parse(source)
     definitions = [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.ClassDef))]

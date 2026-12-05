@@ -11,11 +11,7 @@ from .plugir_upstream import provenance
 
 @dataclass(frozen=True)
 class ExperimentContext:
-    """Information an experiment may use for one target's current search state.
-    Contains the initial caption and raw dialogue so far, never the target ID,
-    target vector, future dialogue, supplied PlugIR queries, or evaluation ranks.
-    Previous query/state belongs only to this method and example in this run.
-    """
+    """Information an experiment may use for one target's current search state."""
 
     example_index: int
     round_index: int
@@ -28,11 +24,7 @@ class ExperimentContext:
 
 @dataclass
 class SearchOutput:
-    """One method's final score for every image in original manifest order.
-    Use score_kind='cosine' for normalized embedding dot products; use 'fusion'
-    or another descriptive label for other scores. Query and notes are logged.
-    Optional state is passed to this method's next round, not saved in reports.
-    """
+    """One method's final score for every image in original manifest order."""
 
     scores: torch.Tensor
     score_kind: str
@@ -43,11 +35,7 @@ class SearchOutput:
 
 @dataclass
 class PreparedExperiment:
-    """Methods created by a setup/generation stage before common metric evaluation.
-    methods maps result names to ordinary evaluator callbacks; metadata records
-    the experiment's source/settings, and artifacts maps JSON filenames to full
-    generated outputs. This lets live agents and later experiments share one runner.
-    """
+    """Methods created by a setup/generation stage before common metric evaluation."""
 
     methods: dict
     metadata: dict = field(default_factory=dict)
@@ -55,20 +43,13 @@ class PreparedExperiment:
 
 
 def text_output(retriever, text, *, notes=None, state=None):
-    """Encode one description and score it against all saved image vectors.
-    Return cosine scores and the searched text for the shared evaluator.
-    Experiments may also return a plain string for this common case.
-    """
+    """Encode one description and score it against all saved image vectors."""
     return SearchOutput(retriever.scores([text])[0], "cosine", text,
                         {} if notes is None else notes, state)
 
 
 def vector_output(retriever, vector, *, query=None, notes=None, state=None):
-    """Normalize one custom query vector and compare it with every image vector.
-    Accept [embedding_size] or [1, embedding_size], reject invalid/zero vectors,
-    and return cosine scores. This supports experiments that combine embeddings
-    directly instead of producing a final description.
-    """
+    """Normalize one custom query vector and compare it with every image vector."""
     with torch.inference_mode():
         images = retriever.images
         vector = torch.as_tensor(vector, dtype=images.dtype, device=images.device)
@@ -84,9 +65,7 @@ def vector_output(retriever, vector, *, query=None, notes=None, state=None):
 
 
 def matched_queries(baseline, supplied, image_paths, required_rounds=11):
-    """Pair raw VisDial and supplied PlugIR examples for the same target images.
-    Check matching initial captions, enough rounds, and targets in the image pool;
-    return the paired examples so both methods use the same evaluation targets."""
+    """Pair raw VisDial and supplied PlugIR examples for the same target images."""
     by_image = {}
     for row in supplied:
         if row["img"] in by_image:
@@ -113,9 +92,7 @@ def matched_queries(baseline, supplied, image_paths, required_rounds=11):
 
 
 def query_text(row, method, round_index):
-    """Build the search description for one method and round.
-    Raw queries join the caption and dialogue so far; supplied queries select
-    the authors' saved description for that round. No LLM is called here."""
+    """Build the search description for one method and round."""
     if method == "raw":
         return ", ".join(row["dialog"][:round_index + 1])
     if method == "supplied":
@@ -124,12 +101,7 @@ def query_text(row, method, round_index):
 
 
 def metrics_from_ranks(ranks, ks):
-    """Turn target ranks into Recall@K, cumulative Hits@K, and BRI.
-    Input axes are [round, example], with rank 1 meaning first place.
-    Recall measures this round; Hits remembers earlier successes; lower BRI
-    rewards reaching good best-so-far ranks earlier. Delegate to the authors'
-    actual metric functions/block after validating and converting rank indexing.
-    Return metric rows and BRI (None for a single state)."""
+    """Turn target ranks into Recall@K, cumulative Hits@K, and BRI."""
     ranks = torch.as_tensor(ranks, dtype=torch.long)
     if ranks.ndim != 2 or min(ranks.shape) < 1 or (ranks < 1).any():
         raise ValueError("Ranks must be a nonempty [round, example] matrix of positive ranks.")
@@ -140,10 +112,7 @@ def metrics_from_ranks(ranks, ks):
 
 
 def benchmark(retriever, pairs, methods, rounds, ks):
-    """Search the saved image pool for each method, round, and target query.
-    Measure where each known target ranks, then calculate retrieval metrics.
-    Return per-query records, per-round metrics, and summaries; this function
-    uses saved dialogue and does not generate new questions or answers."""
+    """Search the saved image pool for each method, round, and target query."""
     if not 1 <= rounds <= 11:
         raise ValueError("Use 1..11 query states.")
     path_to_id = {p: i for i, p in enumerate(retriever.cache.paths)}
@@ -171,14 +140,7 @@ def benchmark(retriever, pairs, methods, rounds, ks):
 
 def evaluate_experiments(retriever, pairs, experiments=None, *, rounds=3, ks=(1, 10, 50),
                          references=("caption_only", "raw_dialogue", "supplied_plugir")):
-    """Evaluate experiments with optional saved references; references=() skips them.
-    Each callback receives (context, retriever) and returns text or SearchOutput.
-    Only this evaluator uses target labels to measure ranks after scoring; those
-    ranks never feed back into callbacks. Return per-example rank changes,
-    per-round Recall/Hits, and overall BRI on exactly the same targets and pool.
-    This function measures searches; optional preparation stages may generate
-    their own conversations first and register callbacks for those query states.
-    """
+    """Evaluate experiments with optional saved references; references=() skips them."""
     experiments = dict(experiments or {})
     available_references = ("caption_only", "raw_dialogue", "supplied_plugir")
     references = tuple(references)
@@ -310,11 +272,7 @@ def evaluate_experiments(retriever, pairs, experiments=None, *, rounds=3, ks=(1,
 
 
 def save_experiment_results(result, destination):
-    """Save one completed experiment comparison as JSON and spreadsheet-friendly CSVs.
-    Record per-query rank changes, per-round metrics, final metrics with BRI,
-    and a wide rank table for comparing all methods on the same target/state.
-    Use a new folder so previous experiment results cannot be overwritten.
-    """
+    """Save one completed experiment comparison as JSON and spreadsheet-friendly CSVs."""
     destination = Path(destination)
     payload = json.dumps(result, indent=2, allow_nan=False) + "\n"
     destination.mkdir(parents=True, exist_ok=False)
@@ -341,10 +299,7 @@ def save_experiment_results(result, destination):
 
 
 def print_experiment_comparison(result, k=10):
-    """Print a compact side-by-side metric table for one chosen K at every state.
-    Also print overall BRI for each method; one-state runs have no BRI.
-    Saved CSVs contain the detailed per-target rank and query comparisons.
-    """
+    """Print a compact side-by-side metric table for one chosen K at every state."""
     print(f"\n{'Method':<30} {'State':>5} {f'Recall@{k}':>12} {f'Hits@{k}':>12}")
     for row in result["per_round"]:
         if row["k"] == k:

@@ -41,11 +41,7 @@ INTERLEAVE_DEPTH = 1000     # Build the merged list this far; deeper targets cou
 
 
 def interleave_rank(scores, target_id, weights):
-    """Rank of the target in a weighted round-robin of the queries' result lists.
-
-    Each round, query q (original first) adds its next weights[q] images that are not
-    already in the merged list. Only the top of each list can matter for R@K <= 100.
-    """
+    """Rank of the target in a weighted round-robin of the queries' result lists."""
     lists = torch.topk(scores, min(INTERLEAVE_DEPTH, scores.shape[1]), dim=1).indices.tolist()
     merged, seen, pointer = 0, set(), [0] * len(lists)
     while merged < INTERLEAVE_DEPTH and any(p < len(l) for p, l in zip(pointer, lists)):

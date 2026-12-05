@@ -199,13 +199,7 @@ def photo_notes(content, n):
 
 
 def unload(model):
-    """Stop the model's runner so the next request starts a fresh one.
-
-    Kaggle 2026-11-27 (T4, qwen2.5vl:3b): after the first request Ollama aborted with "token repeat
-    limit reached", every later request failed the same way (279 of 279 trials, 93 different targets),
-    while the 21 trials before it were answered. Restarting after each failure fixed it (34 of 279
-    failed, each on its own grid). Called after any failed answer, since other prompts may break the
-    runner without that message."""
+    """Stop the model's runner so the next request starts a fresh one."""
     request = urllib.request.Request(v.OLLAMA_URL.replace("/api/chat", "/api/generate"),
                                      data=json.dumps({"model": model, "keep_alive": 0}).encode(),
                                      headers={"Content-Type": "application/json"})
@@ -218,11 +212,7 @@ def unload(model):
 
 
 def ask_grid(model, prompt_name, dialogue, grid_b64, n):
-    """One grid, one conversation. None after MAX_ATTEMPTS bad answers; ServerDown stops the run.
-
-    compare: if an answer has per-photo lines but no valid RANKING line (it ran on or stopped early),
-    one short follow-up turn gives the agent its own lines back and asks for the RANKING line only.
-    Such answers are marked "rescued"."""
+    """One grid, one conversation."""
     prompt = PROMPTS[prompt_name]
     direct = prompt["kind"] == "direct"
     user = f"Conversation so far:\n{dialogue}\n\n{prompt['instruction'].format(n=n)}"
