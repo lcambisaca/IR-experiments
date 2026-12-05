@@ -1,0 +1,661 @@
+{
+ "rounds": 4390,
+ "tables": {
+  "question type (all dialogues)": {
+   "colour": {
+    "rounds": 1091,
+    "share_pct": 24.9,
+    "moved_up_pct": 25.2,
+    "moved_up_ci": [
+     22.331,
+     28.122
+    ],
+    "moved_down_pct": 32.6,
+    "moved_down_ci": [
+     29.217,
+     36.195
+    ],
+    "mean_log10_rank_change": 0.036,
+    "mean_log10_rank_change_ci": [
+     0.018,
+     0.055
+    ]
+   },
+   "other": {
+    "rounds": 854,
+    "share_pct": 19.5,
+    "moved_up_pct": 24.0,
+    "moved_up_ci": [
+     20.917,
+     27.208
+    ],
+    "moved_down_pct": 26.8,
+    "moved_down_ci": [
+     23.212,
+     30.537
+    ],
+    "mean_log10_rank_change": 0.008,
+    "mean_log10_rank_change_ci": [
+     -0.008,
+     0.024
+    ]
+   },
+   "type / material": {
+    "rounds": 827,
+    "share_pct": 18.8,
+    "moved_up_pct": 25.8,
+    "moved_up_ci": [
+     22.168,
+     29.442
+    ],
+    "moved_down_pct": 29.4,
+    "moved_down_ci": [
+     25.868,
+     32.925
+    ],
+    "mean_log10_rank_change": 0.019,
+    "mean_log10_rank_change_ci": [
+     0.001,
+     0.037
+    ]
+   },
+   "other objects": {
+    "rounds": 646,
+    "share_pct": 14.7,
+    "moved_up_pct": 23.7,
+    "moved_up_ci": [
+     20.059,
+     27.629
+    ],
+    "moved_down_pct": 21.7,
+    "moved_down_ci": [
+     17.496,
+     26.012
+    ],
+    "mean_log10_rank_change": -0.003,
+    "mean_log10_rank_change_ci": [
+     -0.023,
+     0.022
+    ]
+   },
+   "setting": {
+    "rounds": 435,
+    "share_pct": 9.9,
+    "moved_up_pct": 27.1,
+    "moved_up_ci": [
+     23.007,
+     31.545
+    ],
+    "moved_down_pct": 27.4,
+    "moved_down_ci": [
+     22.551,
+     32.316
+    ],
+    "mean_log10_rank_change": -0.005,
+    "mean_log10_rank_change_ci": [
+     -0.032,
+     0.021
+    ]
+   },
+   "people": {
+    "rounds": 318,
+    "share_pct": 7.2,
+    "moved_up_pct": 30.2,
+    "moved_up_ci": [
+     25.088,
+     35.088
+    ],
+    "moved_down_pct": 35.2,
+    "moved_down_ci": [
+     29.43,
+     40.867
+    ],
+    "mean_log10_rank_change": 0.006,
+    "mean_log10_rank_change_ci": [
+     -0.021,
+     0.032
+    ]
+   },
+   "action": {
+    "rounds": 153,
+    "share_pct": 3.5,
+    "moved_up_pct": 30.1,
+    "moved_up_ci": [
+     23.288,
+     37.226
+    ],
+    "moved_down_pct": 31.4,
+    "moved_down_ci": [
+     23.622,
+     39.103
+    ],
+    "mean_log10_rank_change": 0.045,
+    "mean_log10_rank_change_ci": [
+     -0.014,
+     0.103
+    ]
+   },
+   "count": {
+    "rounds": 66,
+    "share_pct": 1.5,
+    "moved_up_pct": 31.8,
+    "moved_up_ci": [
+     18.367,
+     45.763
+    ],
+    "moved_down_pct": 30.3,
+    "moved_down_ci": [
+     19.149,
+     41.379
+    ],
+    "mean_log10_rank_change": -0.003,
+    "mean_log10_rank_change_ci": [
+     -0.06,
+     0.059
+    ]
+   }
+  },
+  "answer type, BLIP-2 user": {
+   "nothing new": {
+    "rounds": 2300,
+    "share_pct": 67.8,
+    "moved_up_pct": 26.0,
+    "moved_up_ci": [
+     23.747,
+     28.333
+    ],
+    "moved_down_pct": 29.9,
+    "moved_down_ci": [
+     27.367,
+     32.385
+    ],
+    "mean_log10_rank_change": 0.027,
+    "mean_log10_rank_change_ci": [
+     0.019,
+     0.035
+    ]
+   },
+   "new detail": {
+    "rounds": 1058,
+    "share_pct": 31.2,
+    "moved_up_pct": 28.2,
+    "moved_up_ci": [
+     25.253,
+     31.143
+    ],
+    "moved_down_pct": 33.3,
+    "moved_down_ci": [
+     29.797,
+     36.606
+    ],
+    "mean_log10_rank_change": 0.023,
+    "mean_log10_rank_change_ci": [
+     0.004,
+     0.042
+    ]
+   },
+   "yes/no": {
+    "rounds": 23,
+    "share_pct": 0.7,
+    "moved_up_pct": 26.1,
+    "moved_up_ci": [
+     5.556,
+     43.182
+    ],
+    "moved_down_pct": 52.2,
+    "moved_down_ci": [
+     30.769,
+     71.429
+    ],
+    "mean_log10_rank_change": 0.087,
+    "mean_log10_rank_change_ci": [
+     0.02,
+     0.189
+    ]
+   },
+   "non-answer": {
+    "rounds": 9,
+    "share_pct": 0.3,
+    "moved_up_pct": 22.2,
+    "moved_up_ci": [
+     0.0,
+     50.0
+    ],
+    "moved_down_pct": 11.1,
+    "moved_down_ci": [
+     0.0,
+     50.0
+    ],
+    "mean_log10_rank_change": -0.011,
+    "mean_log10_rank_change_ci": [
+     -0.022,
+     0.0
+    ]
+   }
+  },
+  "answer type, Qwen2.5-VL-3B user": {
+   "new detail": {
+    "rounds": 655,
+    "share_pct": 65.5,
+    "moved_up_pct": 24.1,
+    "moved_up_ci": [
+     19.614,
+     28.899
+    ],
+    "moved_down_pct": 19.7,
+    "moved_down_ci": [
+     15.502,
+     24.068
+    ],
+    "mean_log10_rank_change": -0.041,
+    "mean_log10_rank_change_ci": [
+     -0.06,
+     -0.023
+    ]
+   },
+   "nothing new": {
+    "rounds": 330,
+    "share_pct": 33.0,
+    "moved_up_pct": 19.4,
+    "moved_up_ci": [
+     14.414,
+     24.545
+    ],
+    "moved_down_pct": 23.6,
+    "moved_down_ci": [
+     17.816,
+     29.912
+    ],
+    "mean_log10_rank_change": 0.009,
+    "mean_log10_rank_change_ci": [
+     -0.013,
+     0.031
+    ]
+   },
+   "non-answer": {
+    "rounds": 11,
+    "share_pct": 1.1,
+    "moved_up_pct": 0.0,
+    "moved_up_ci": [
+     0.0,
+     0.0
+    ],
+    "moved_down_pct": 45.5,
+    "moved_down_ci": [
+     16.667,
+     72.727
+    ],
+    "mean_log10_rank_change": 0.146,
+    "mean_log10_rank_change_ci": [
+     0.043,
+     0.244
+    ]
+   },
+   "yes/no": {
+    "rounds": 4,
+    "share_pct": 0.4,
+    "moved_up_pct": 0.0,
+    "moved_up_ci": [
+     0.0,
+     0.0
+    ],
+    "moved_down_pct": 50.0,
+    "moved_down_ci": [
+     0.0,
+     100.0
+    ],
+    "mean_log10_rank_change": 0.175,
+    "mean_log10_rank_change_ci": [
+     0.0,
+     0.602
+    ]
+   }
+  },
+  "repeated question (all dialogues)": {
+   "new question": {
+    "rounds": 3505,
+    "share_pct": 79.8,
+    "moved_up_pct": 25.9,
+    "moved_up_ci": [
+     23.949,
+     27.854
+    ],
+    "moved_down_pct": 29.4,
+    "moved_down_ci": [
+     27.053,
+     31.733
+    ],
+    "mean_log10_rank_change": 0.014,
+    "mean_log10_rank_change_ci": [
+     0.006,
+     0.022
+    ]
+   },
+   "repeat": {
+    "rounds": 885,
+    "share_pct": 20.2,
+    "moved_up_pct": 24.9,
+    "moved_up_ci": [
+     21.556,
+     28.295
+    ],
+    "moved_down_pct": 26.7,
+    "moved_down_ci": [
+     23.195,
+     30.353
+    ],
+    "mean_log10_rank_change": 0.019,
+    "mean_log10_rank_change_ci": [
+     0.002,
+     0.039
+    ]
+   }
+  },
+  "question type mix by questioner (BLIP-2 user, PlugIR 31-150 vs agent 31-149)": {
+   "answer-entropy agent: colour": {
+    "rounds": 336,
+    "share_pct": 14.1,
+    "moved_up_pct": 26.8,
+    "moved_up_ci": [
+     21.408,
+     32.162
+    ],
+    "moved_down_pct": 35.1,
+    "moved_down_ci": [
+     29.107,
+     41.212
+    ],
+    "mean_log10_rank_change": 0.046,
+    "mean_log10_rank_change_ci": [
+     0.016,
+     0.077
+    ]
+   },
+   "PlugIR: colour": {
+    "rounds": 307,
+    "share_pct": 12.8,
+    "moved_up_pct": 23.5,
+    "moved_up_ci": [
+     18.182,
+     29.373
+    ],
+    "moved_down_pct": 36.2,
+    "moved_down_ci": [
+     29.155,
+     43.478
+    ],
+    "mean_log10_rank_change": 0.066,
+    "mean_log10_rank_change_ci": [
+     0.035,
+     0.099
+    ]
+   },
+   "answer-entropy agent: other": {
+    "rounds": 282,
+    "share_pct": 11.8,
+    "moved_up_pct": 25.5,
+    "moved_up_ci": [
+     20.0,
+     31.095
+    ],
+    "moved_down_pct": 30.5,
+    "moved_down_ci": [
+     24.198,
+     36.923
+    ],
+    "mean_log10_rank_change": 0.008,
+    "mean_log10_rank_change_ci": [
+     -0.022,
+     0.04
+    ]
+   },
+   "PlugIR: type / material": {
+    "rounds": 258,
+    "share_pct": 10.8,
+    "moved_up_pct": 27.1,
+    "moved_up_ci": [
+     21.399,
+     32.959
+    ],
+    "moved_down_pct": 31.0,
+    "moved_down_ci": [
+     24.806,
+     37.363
+    ],
+    "mean_log10_rank_change": 0.01,
+    "mean_log10_rank_change_ci": [
+     -0.022,
+     0.043
+    ]
+   },
+   "PlugIR: other": {
+    "rounds": 210,
+    "share_pct": 8.8,
+    "moved_up_pct": 23.3,
+    "moved_up_ci": [
+     17.167,
+     29.648
+    ],
+    "moved_down_pct": 28.1,
+    "moved_down_ci": [
+     20.94,
+     36.0
+    ],
+    "mean_log10_rank_change": 0.017,
+    "mean_log10_rank_change_ci": [
+     -0.001,
+     0.037
+    ]
+   },
+   "answer-entropy agent: type / material": {
+    "rounds": 206,
+    "share_pct": 8.6,
+    "moved_up_pct": 27.2,
+    "moved_up_ci": [
+     19.811,
+     34.706
+    ],
+    "moved_down_pct": 32.0,
+    "moved_down_ci": [
+     24.841,
+     39.674
+    ],
+    "mean_log10_rank_change": 0.049,
+    "mean_log10_rank_change_ci": [
+     0.014,
+     0.09
+    ]
+   },
+   "PlugIR: other objects": {
+    "rounds": 192,
+    "share_pct": 8.0,
+    "moved_up_pct": 26.6,
+    "moved_up_ci": [
+     19.444,
+     34.307
+    ],
+    "moved_down_pct": 26.0,
+    "moved_down_ci": [
+     18.367,
+     34.043
+    ],
+    "mean_log10_rank_change": 0.006,
+    "mean_log10_rank_change_ci": [
+     -0.021,
+     0.032
+    ]
+   },
+   "answer-entropy agent: setting": {
+    "rounds": 121,
+    "share_pct": 5.1,
+    "moved_up_pct": 30.6,
+    "moved_up_ci": [
+     22.059,
+     38.931
+    ],
+    "moved_down_pct": 28.9,
+    "moved_down_ci": [
+     19.444,
+     38.889
+    ],
+    "mean_log10_rank_change": 0.001,
+    "mean_log10_rank_change_ci": [
+     -0.038,
+     0.044
+    ]
+   },
+   "answer-entropy agent: other objects": {
+    "rounds": 119,
+    "share_pct": 5.0,
+    "moved_up_pct": 19.3,
+    "moved_up_ci": [
+     10.577,
+     28.571
+    ],
+    "moved_down_pct": 19.3,
+    "moved_down_ci": [
+     10.87,
+     28.713
+    ],
+    "mean_log10_rank_change": 0.006,
+    "mean_log10_rank_change_ci": [
+     -0.028,
+     0.042
+    ]
+   },
+   "PlugIR: setting": {
+    "rounds": 102,
+    "share_pct": 4.3,
+    "moved_up_pct": 27.5,
+    "moved_up_ci": [
+     19.417,
+     36.538
+    ],
+    "moved_down_pct": 32.4,
+    "moved_down_ci": [
+     23.364,
+     42.268
+    ],
+    "mean_log10_rank_change": 0.042,
+    "mean_log10_rank_change_ci": [
+     -0.013,
+     0.097
+    ]
+   },
+   "PlugIR: people": {
+    "rounds": 77,
+    "share_pct": 3.2,
+    "moved_up_pct": 28.6,
+    "moved_up_ci": [
+     19.149,
+     37.5
+    ],
+    "moved_down_pct": 42.9,
+    "moved_down_ci": [
+     31.25,
+     53.012
+    ],
+    "mean_log10_rank_change": 0.041,
+    "mean_log10_rank_change_ci": [
+     -0.009,
+     0.085
+    ]
+   },
+   "answer-entropy agent: people": {
+    "rounds": 70,
+    "share_pct": 2.9,
+    "moved_up_pct": 35.7,
+    "moved_up_ci": [
+     23.077,
+     47.368
+    ],
+    "moved_down_pct": 34.3,
+    "moved_down_ci": [
+     21.739,
+     45.902
+    ],
+    "mean_log10_rank_change": 0.001,
+    "mean_log10_rank_change_ci": [
+     -0.05,
+     0.054
+    ]
+   },
+   "answer-entropy agent: action": {
+    "rounds": 44,
+    "share_pct": 1.8,
+    "moved_up_pct": 27.3,
+    "moved_up_ci": [
+     16.216,
+     39.024
+    ],
+    "moved_down_pct": 36.4,
+    "moved_down_ci": [
+     21.951,
+     51.22
+    ],
+    "mean_log10_rank_change": 0.042,
+    "mean_log10_rank_change_ci": [
+     -0.029,
+     0.102
+    ]
+   },
+   "PlugIR: action": {
+    "rounds": 41,
+    "share_pct": 1.7,
+    "moved_up_pct": 31.7,
+    "moved_up_ci": [
+     18.182,
+     46.875
+    ],
+    "moved_down_pct": 31.7,
+    "moved_down_ci": [
+     17.143,
+     47.917
+    ],
+    "mean_log10_rank_change": 0.054,
+    "mean_log10_rank_change_ci": [
+     -0.024,
+     0.152
+    ]
+   },
+   "PlugIR: count": {
+    "rounds": 13,
+    "share_pct": 0.5,
+    "moved_up_pct": 38.5,
+    "moved_up_ci": [
+     0.0,
+     66.667
+    ],
+    "moved_down_pct": 38.5,
+    "moved_down_ci": [
+     0.0,
+     80.0
+    ],
+    "mean_log10_rank_change": -0.073,
+    "mean_log10_rank_change_ci": [
+     -0.282,
+     0.052
+    ]
+   },
+   "answer-entropy agent: count": {
+    "rounds": 12,
+    "share_pct": 0.5,
+    "moved_up_pct": 41.7,
+    "moved_up_ci": [
+     11.765,
+     100.0
+    ],
+    "moved_down_pct": 16.7,
+    "moved_down_ci": [
+     0.0,
+     36.364
+    ],
+    "mean_log10_rank_change": 0.009,
+    "mean_log10_rank_change_ci": [
+     -0.292,
+     0.198
+    ]
+   }
+  }
+ }
+}
